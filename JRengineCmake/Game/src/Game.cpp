@@ -21,8 +21,11 @@ namespace JRgame {
 
     void DemoGame::Render(JR::JREngine& engine) {
         const float time = previousTime_ + (currentTime_ - previousTime_);
+        auto renderer = engine.GetRenderer();
         const int glow = static_cast<int>(16.0f * (1.0f + std::sin(time)));
-        engine.Clear(red_, green_, static_cast<std::uint8_t>(std::min(255, int(blue_) + glow)));
+        renderer->Clear(red_, green_, static_cast<std::uint8_t>(std::min(255, int(blue_) + glow)));
+        renderer ->DrawSomething();
+        renderer->PresentFrame();
     }
 
     void DemoGame::Stop(JR::JREngine&) {}

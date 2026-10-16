@@ -1,5 +1,6 @@
 #include "JREngine.h"
 
+
 #include <SDL3/SDL.h>
 
 #include <algorithm>
@@ -17,11 +18,12 @@ namespace JR {
     // Define the implementation details of the JREngine.
     // You can see that we are specifically using SDL here without exposing it in the header file.
     struct JREngine::Impl {
+        
         struct WindowDeleter {
             void operator()(SDL_Window* window) const noexcept { SDL_DestroyWindow(window); }
         };
         struct RendererDeleter {
-            void operator()(SDL_Renderer* renderer) const noexcept { SDL_DestroyRenderer(renderer); }
+            void operator()(SDL_Renderer* renderer_) const noexcept { SDL_DestroyRenderer(renderer_); }
         };
 
         std::unique_ptr<SDL_Window, WindowDeleter> window;
@@ -44,7 +46,7 @@ namespace JR {
             SDL_Event event;
             while (SDL_PollEvent(&event)) {
                 if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
-                    quit = true;
+                     quit = true;
                 }
             }
         }
@@ -55,6 +57,7 @@ namespace JR {
 
     //This is mostly SDL boilerplate. Don't worry about it too much.
     bool JREngine::Initialise(const char* title, int width, int height) {
+    
         if (impl_->sdlInitialised || !title || width <= 0 || height <= 0)
             
             return false;
@@ -64,12 +67,14 @@ namespace JR {
         }
         impl_->sdlInitialised = true;
         impl_->window.reset(SDL_CreateWindow(title, width, height, 0));
+
         if (!impl_->window) {
             std::fprintf(stderr, "SDL_CreateWindow: %s\n", SDL_GetError());
             impl_->Shutdown();
             return false;
         }
-        impl_->renderer.reset(SDL_CreateRenderer(impl_->window.get(), nullptr));
+        renderer_ = std::make_unique<Renderer>(impl_->window.get());
+        /*impl_->renderer.reset(SDL_CreateRenderer(impl_->window.get(), nullptr));
         if (!impl_->renderer) {
             std::fprintf(stderr, "SDL_CreateRenderer: %s\n", SDL_GetError());
             impl_->Shutdown();
@@ -77,14 +82,14 @@ namespace JR {
         }
 
         impl_->vsyncEnabled = SDL_SetRenderVSync(impl_->renderer.get(), 1);
-        return true;
+        return true;*/
     }
 
     // This is the main loop of the engine. It handles events, updates, and rendering.
     // Note that it calls the Application's Start, FixedUpdate, Render, and Stop methods. 
     // This is where the engine and the application interact.
     int JREngine::Run(Application& application) {
-        if (!impl_->renderer) return 1;
+        if (!renderer_.get()) return 1;
         impl_->quit = false;
         using Clock = std::chrono::steady_clock;
         auto previousTime = Clock::now();
@@ -111,10 +116,10 @@ namespace JR {
                     accumulator -= fixedStepTime;
                 }
                 if (impl_->quit) break;
-
+               
                 application.Render(*this);
 
-                bool result = SDL_RenderPresent(impl_->renderer.get());
+             
 
                 //If we're not using vsync, we need to manually delay to avoid a busy loop that maxes CPU usage.
                 if (!impl_->vsyncEnabled)
@@ -124,6 +129,7 @@ namespace JR {
         catch (const std::exception& error) {
             std::fprintf(stderr, "JREngine run failed: %s\n", error.what());
             result = 1;
+           
         }
 
         // Stop also runs after a failed Start so partial application setup can unwind.
@@ -139,11 +145,6 @@ namespace JR {
 
     void JREngine::Quit() noexcept { impl_->quit = true; }
 
-    void JREngine::Clear(std::uint8_t red, std::uint8_t green, std::uint8_t blue) {
-        if (!impl_->renderer)
-            throw std::logic_error("JREngine is not initialised");
-        bool result = SDL_SetRenderDrawColor(impl_->renderer.get(), red, green, blue, 255);
-        result = SDL_RenderClear(impl_->renderer.get());
-    }
+   
 
 }

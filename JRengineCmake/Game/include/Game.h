@@ -19,7 +19,7 @@ namespace JRgame {
 
     private:
         std::uint8_t red_;
-        std::uint8_t green_;
+        std::uint8_t green_ = 10;
         std::uint8_t blue_;
         float previousTime_ = 0.0f;
         float currentTime_ = 0.0f;

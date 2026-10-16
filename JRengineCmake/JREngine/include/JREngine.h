@@ -2,7 +2,7 @@
 
 #include <cstdint>
 #include <memory>
-
+#include <Renderer.h>
 namespace JR {
 
     class JREngine;
@@ -29,13 +29,14 @@ namespace JR {
         JREngine& operator=(const JREngine&) = delete;
         JREngine(JREngine&&) = delete;
         JREngine& operator=(JREngine&&) = delete;
-
+   
+        JR::Renderer* GetRenderer() { return renderer_.get(); }
         bool    Initialise(const char* title, int width = 640, int height = 480);
         int     Run(Application& application);
         void    Quit() noexcept;
 
         // We don't have a renderer yet, so we'll just clear here.
-        void    Clear(std::uint8_t red, std::uint8_t green, std::uint8_t blue);
+     
 
     private:
         // The specifics of our engine implementation are hidden in Impl. 
@@ -43,6 +44,8 @@ namespace JR {
         // https://en.cppreference.com/cpp/language/pimpl
         struct Impl;
         std::unique_ptr<Impl> impl_;
+        std::unique_ptr<JR::Renderer> renderer_;
+        
     };
 
 }

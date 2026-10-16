@@ -34,17 +34,24 @@ FetchContent_MakeAvailable(SDL3)
 
 add_library(JREngine STATIC JREngine/src/JREngine.cpp)
 add_library(Game STATIC Game/src/Game.cpp )
+add_library(Renderer STATIC JREngine/src/Renderer.cpp )
 add_executable(GameApp GameApp/src/GameApp.cpp)
 
 target_include_directories(JREngine PUBLIC JREngine/include)
+target_include_directories(Renderer PUBLIC JREngine/include)
 
 target_include_directories(Game PUBLIC Game/include)
 target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(JREngine PRIVATE SDL3::SDL3)
+target_link_libraries(Renderer PRIVATE SDL3::SDL3)
 
 target_link_libraries(GameApp PUBLIC JREngine)
 
 target_link_libraries(GameApp PRIVATE Game)
+
+target_link_libraries(JREngine PUBLIC Renderer)
+
+target_link_libraries(Game PRIVATE Renderer)
 
 if(WIN32)
 	add_custom_target(StageRuntime
