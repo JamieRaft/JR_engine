@@ -1,7 +1,7 @@
-#include <Neo/TextureSDL.h>
+#include <TextureSDL.h>
 #include <SDL3/SDL.h>
 
-namespace neo {
+namespace JR {
 
     TextureSDL::TextureSDL(SDL_Texture* texture)
         : texture_(texture)

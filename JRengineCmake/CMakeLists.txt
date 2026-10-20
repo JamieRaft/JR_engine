@@ -27,30 +27,47 @@ FetchContent_Declare(
 	GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
 	GIT_TAG release-3.4.16
 	GIT_SHALLOW TRUE
+	OVERRIDE_FIND_PACKAGE
 )
+
+
 
 
 FetchContent_MakeAvailable(SDL3)
 
+
+
+
+
+
 add_library(JREngine STATIC JREngine/src/JREngine.cpp)
 add_library(Game STATIC Game/src/Game.cpp )
 add_library(Renderer STATIC JREngine/src/Renderer.cpp )
+add_library(Texture INTERFACE JREngine/include/Texture.h)
+add_library(TextureSDL STATIC JREngine/src/TextureSDL.cpp)
+
 add_executable(GameApp GameApp/src/GameApp.cpp)
 
 target_include_directories(JREngine PUBLIC JREngine/include)
 target_include_directories(Renderer PUBLIC JREngine/include)
+target_include_directories(TextureSDL PUBLIC JREngine/include)
+
+
 
 target_include_directories(Game PUBLIC Game/include)
 target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(JREngine PRIVATE SDL3::SDL3)
 target_link_libraries(Renderer PRIVATE SDL3::SDL3)
+target_link_libraries(TextureSDL PRIVATE SDL3::SDL3)
+
 
 target_link_libraries(GameApp PUBLIC JREngine)
 
 target_link_libraries(GameApp PRIVATE Game)
 
 target_link_libraries(JREngine PUBLIC Renderer)
-
+target_link_libraries(Renderer PUBLIC TextureSDL)
+target_link_libraries(Renderer PUBLIC Texture)
 target_link_libraries(Game PRIVATE Renderer)
 
 if(WIN32)
@@ -58,6 +75,9 @@ if(WIN32)
 		COMMAND ${CMAKE_COMMAND} -E copy_if_different
 			$<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:GameApp>
 		VERBATIM)
+		add_custom_command(TARGET GameApp POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_SOURCE_DIR}/Resources $<TARGET_FILE_DIR:GameApp>/Resources)
 	add_dependencies(GameApp StageRuntime)
 
 endif()

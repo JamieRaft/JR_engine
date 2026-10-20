@@ -1,8 +1,8 @@
 #include "Renderer.h"
-#include <Renderer.h>
-//#include <Neo/Texture.h>
+
+#include <Texture.h>
 #include <SDL3/SDL.h>
-//#include <SDL3_image/SDL_image.h>
+#include <TextureSDL.h>
 #include <stdexcept>
 namespace JR {
 
@@ -65,16 +65,42 @@ namespace JR {
 		return maybe ;
 	}
 
-	//Texture* Renderer::LoadTexture(const std::string& path)
-	//{
-	//	throw std::logic_error("Not implemented yet");
-	//}
+	Texture* Renderer::LoadTexture(const std::string& path)
+	{
+		auto i = textures_.find(path);
+		if (i != textures_.end()) {
+			return i->second.get();
+		}
+		SDL_Surface* surface = SDL_LoadBMP(path.c_str());
+		if (!surface) {
+			throw std::runtime_error(std::string("Failed to load BMP: ") + path + " - " + SDL_GetError());
+		}
+		SDL_Texture* sdlTexture = SDL_CreateTextureFromSurface(impl_->renderers.get(), surface);
+		if (!sdlTexture) {
+			SDL_DestroySurface(surface);
+			throw std::runtime_error(std::string("Failed to create texture: ") + path + " - " + SDL_GetError());
+		}
+		auto tex = std::make_unique<JR::TextureSDL>(sdlTexture);
+	
 
-	//void Renderer::DrawSpriteImmediate(const Texture& tex, Rect rect) {
+		Texture* texptr = tex.get();
+		textures_[path] = std::move(tex);
+		return texptr;
+	}
 
-	//	throw std::logic_error("Not implemented yet");
+	void Renderer::DrawSpriteImmediate(const Texture& tex, Rect rect) {
+		auto sdlTex = dynamic_cast<const JR::TextureSDL*>(&tex);
+		SDL_FRect dst;
+		dst.x = rect.x;
+		dst.y = rect.y;
+		dst.w = rect.width;
+		dst.h = rect.height;
+		
+		SDL_RenderTexture(impl_->renderers.get(),sdlTex->NativeTexture(), nullptr, &dst);
 
-	//}
+	
+
+	}
 	void Renderer::Clear(std::uint8_t red, std::uint8_t green, std::uint8_t blue) {
 		if (!impl_->renderers) {
 			throw std::logic_error("JREngine is not initialised");

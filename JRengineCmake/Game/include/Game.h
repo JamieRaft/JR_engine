@@ -18,6 +18,7 @@ namespace JRgame {
         void Stop(JR::JREngine& engine) override;
 
     private:
+ 
         std::uint8_t red_;
         std::uint8_t green_ = 10;
         std::uint8_t blue_;

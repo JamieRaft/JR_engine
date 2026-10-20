@@ -1,6 +1,6 @@
 #pragma once
 
-namespace neo {
+namespace JR {
 
     class Texture
     {
