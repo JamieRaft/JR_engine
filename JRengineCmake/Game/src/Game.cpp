@@ -9,7 +9,8 @@ namespace JRgame {
         : red_(red), green_(green), blue_(blue) {
     }
 
-    bool DemoGame::Start(JR::JREngine&) {
+    bool DemoGame::Start(JR::JREngine& engine) {
+    
         previousTime_ = currentTime_ = 0.0f;
    
         return true;
@@ -22,11 +23,12 @@ namespace JRgame {
 
     void DemoGame::Render(JR::JREngine& engine) {
         const float time = previousTime_ + (currentTime_ - previousTime_);
-        auto renderer = engine.GetRenderer();
+       
         const int glow = static_cast<int>(16.0f * (1.0f + std::sin(time)));
+        auto renderer = engine.GetRenderer();
         renderer->Clear(red_, green_, static_cast<std::uint8_t>(std::min(255, int(blue_) + glow)));
  
-        auto* sonicTex = renderer->LoadTexture("Resources/Sonic.bmp");
+        auto* sonicTex = renderer->LoadTexture("Resources/Sonic.png");
        
             JR::Rect rect = { 100, 100, 64, 64 };
          renderer->DrawSpriteImmediate(*sonicTex, rect);

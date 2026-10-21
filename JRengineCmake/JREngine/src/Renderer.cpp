@@ -2,6 +2,7 @@
 
 #include <Texture.h>
 #include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
 #include <TextureSDL.h>
 #include <stdexcept>
 namespace JR {
@@ -67,17 +68,16 @@ namespace JR {
 
 	Texture* Renderer::LoadTexture(const std::string& path)
 	{
+	
 		auto i = textures_.find(path);
 		if (i != textures_.end()) {
 			return i->second.get();
 		}
-		SDL_Surface* surface = SDL_LoadBMP(path.c_str());
-		if (!surface) {
-			throw std::runtime_error(std::string("Failed to load BMP: ") + path + " - " + SDL_GetError());
-		}
-		SDL_Texture* sdlTexture = SDL_CreateTextureFromSurface(impl_->renderers.get(), surface);
+
+		
+		SDL_Texture* sdlTexture = IMG_LoadTexture(impl_->renderers.get(), path.c_str());
 		if (!sdlTexture) {
-			SDL_DestroySurface(surface);
+			
 			throw std::runtime_error(std::string("Failed to create texture: ") + path + " - " + SDL_GetError());
 		}
 		auto tex = std::make_unique<JR::TextureSDL>(sdlTexture);
