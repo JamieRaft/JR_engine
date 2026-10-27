@@ -31,7 +31,7 @@ namespace JR {
         JREngine& operator=(JREngine&&) = delete;
    
         JR::Renderer* GetRenderer() { return renderer_.get(); }
-        bool    Initialise(const char* title, int width = 640, int height = 480);
+        bool    Initialise(const char* title, int width = 1000, int height = 780);
         int     Run(Application& application);
         void    Quit() noexcept;
 
