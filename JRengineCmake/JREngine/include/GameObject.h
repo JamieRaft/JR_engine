@@ -4,26 +4,26 @@
 #include <string>
 #include "Components/Components.h"
 namespace JR {
-	class GameObject;
 
 	class GameObject {
 	
 
 	private:
 	
-		std::vector<std::string, std::unique_ptr<JR::Component>> components;
+		std::vector<std::unique_ptr<JR::Component>> components;
 	public:
-		template<class T>
-		T* AddComponent() {
-			T* component = new T();
-			components.push_back(component);
+		template<class T,class ... Args>
+		T* AddComponent(Args&&... args) {
 		
-			return component;
+			auto component = std::make_unique<T>(std::forward<Args>(args)...); // Create a unique_ptr for the component
+			T* componentPtr = component.get();      // Get the raw pointer before transferring ownership
+			components.push_back(std::move(component)); // Move the unique_ptr into the vector
+			return componentPtr;
 		}
-		template<class T>
-		T* GetComponent() noexcept {
-			static_assert(std::is_base_of_v<Component, T>);
-			for (const auto& component : components_) {
+		template<class T, class ... Args>
+		T* GetComponent(Args&&... args) noexcept {
+		
+			for (const auto& component : components) {
 				if (auto* match = dynamic_cast<T*>(component.get()))
 					return match;
 			}

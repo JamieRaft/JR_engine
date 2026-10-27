@@ -1,6 +1,8 @@
 #include <Game.h>
 
 #include <algorithm>
+#include "Components/TransformComp.h"
+#include "Components/TextureComp.h"
 #include <cmath>
 
 namespace JRgame {
@@ -22,17 +24,18 @@ namespace JRgame {
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
-        
+      auto sonictex =  obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
+     auto tex = sonictex->init(engine);
         const float time = previousTime_ + (currentTime_ - previousTime_);
        
         const int glow = static_cast<int>(16.0f * (1.0f + std::sin(time)));
         auto renderer = engine.GetRenderer();
         renderer->Clear(red_, green_, static_cast<std::uint8_t>(std::min(255, int(blue_) + glow)));
+    
  
-        auto* sonicTex = renderer->LoadTexture("Resources/Sonic.png");
        
             JR::Rect rect = { 100, 100, 64, 64 };
-         renderer->DrawSpriteImmediate(*sonicTex, rect);
+            renderer->DrawSpriteImmediate(*tex, rect);
         
         renderer->PresentFrame();
     }

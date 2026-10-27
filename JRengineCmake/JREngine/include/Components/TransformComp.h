@@ -1,4 +1,5 @@
 #include "Components.h"
+
 namespace JR {
 
     class TransformComp : public Component {

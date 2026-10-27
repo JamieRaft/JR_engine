@@ -60,6 +60,7 @@ add_library(Renderer STATIC JREngine/src/Renderer.cpp )
 add_library(Texture INTERFACE JREngine/include/Texture.h)
 add_library(Components INTERFACE JREngine/include/Components/Components.h)
 add_library(TransformComp INTERFACE JREngine/include/Components/TransformComp.h)
+add_library(TextureComp INTERFACE JREngine/include/Components/TextureComp.h)
 add_library(TextureSDL STATIC JREngine/src/TextureSDL.cpp)
 add_library(GameObject STATIC JREngine/src/GameObject.cpp)
 add_executable(GameApp GameApp/src/GameApp.cpp)
@@ -89,8 +90,12 @@ target_link_libraries(TransformComp INTERFACE Components)
 target_link_libraries(JREngine PUBLIC Renderer)
 target_link_libraries(Renderer PUBLIC TextureSDL)
 
+target_link_libraries(TextureComp INTERFACE Renderer)
 target_link_libraries(Game PRIVATE Renderer)
 target_link_libraries(Game PRIVATE GameObject)
+target_link_libraries(Game PRIVATE TransformComp)
+target_link_libraries(Game PRIVATE TextureComp)
+
 
 if(WIN32)
 	add_custom_target(StageRuntime
