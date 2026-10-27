@@ -2,7 +2,7 @@
 
 
 #include <JREngine.h>
-
+#include "GameObject.h"
 #include <cstdint>
 
 namespace JRgame {
@@ -18,7 +18,9 @@ namespace JRgame {
         void Stop(JR::JREngine& engine) override;
 
     private:
- 
+        JR::GameObject obj;
+        
+        
         std::uint8_t red_;
         std::uint8_t green_ = 10;
         std::uint8_t blue_;

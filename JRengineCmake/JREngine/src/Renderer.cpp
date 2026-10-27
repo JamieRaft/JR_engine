@@ -113,6 +113,7 @@ namespace JR {
 
 	void Renderer::DrawSomething()
 	{
+		
 		SDL_FRect rect;
 		rect.x = 10;
 		rect.y = 5;

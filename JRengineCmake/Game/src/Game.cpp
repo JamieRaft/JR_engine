@@ -21,6 +21,7 @@ namespace JRgame {
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
+        
         const float time = previousTime_ + (currentTime_ - previousTime_);
         auto renderer = engine.GetRenderer();
         const int glow = static_cast<int>(16.0f * (1.0f + std::sin(time)));
