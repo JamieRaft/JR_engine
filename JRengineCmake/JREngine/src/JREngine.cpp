@@ -22,12 +22,9 @@ namespace JR {
         struct WindowDeleter {
             void operator()(SDL_Window* window) const noexcept { SDL_DestroyWindow(window); }
         };
-        struct RendererDeleter {
-            void operator()(SDL_Renderer* renderer_) const noexcept { SDL_DestroyRenderer(renderer_); }
-        };
 
         std::unique_ptr<SDL_Window, WindowDeleter> window;
-        std::unique_ptr<SDL_Renderer, RendererDeleter> renderer;
+
         bool sdlInitialised = false;
         bool quit = false;
         bool vsyncEnabled = false;
@@ -35,7 +32,7 @@ namespace JR {
         ~Impl() { Shutdown(); }
 
         void Shutdown() noexcept {
-            renderer.reset();
+      
             window.reset();
             if (sdlInitialised)
                 SDL_Quit();
