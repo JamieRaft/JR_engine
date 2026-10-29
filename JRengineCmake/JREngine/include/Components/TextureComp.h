@@ -6,21 +6,28 @@
 namespace JR {
 
     class TextureComp : public Component {
+    private:
+        Texture* comptex = {};
+        std::string texturePath = "";
     public:
-        std::string texturePath = ""; // Already initialized
+
 
     
         TextureComp(const std::string& path)
             : texturePath(path) {
         }
-        Texture* init(JR::JREngine& engine) {
+       void init(JR::JREngine& engine) {
            auto render = engine.GetRenderer();
            comptex = render->LoadTexture(texturePath);
-           return comptex;
+         
         }
+       void DrawSprite(JR::JREngine& engine,JR::TransformComp* transform) {
+           auto renderer = engine.GetRenderer();
+           JR::Rect rect = { transform->x, transform->y, transform->scaleX,  transform->scaleY };
+           renderer->DrawSpriteImmediate(*comptex, rect);
+       }
 
-    private:
-        Texture* comptex;
+  
     };
 
 }

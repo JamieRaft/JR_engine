@@ -24,9 +24,9 @@ namespace JRgame {
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
-      auto sonictex =  obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
-     auto sonictransform = obj.AddComponent<JR::TransformComp>();
-     auto tex = sonictex->init(engine);
+        auto sonictex =  obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
+        auto sonictransform = obj.AddComponent<JR::TransformComp>();
+        sonictex->init(engine);
         const float time = previousTime_ + (currentTime_ - previousTime_);
        
         const int glow = static_cast<int>(16.0f * (1.0f + std::sin(time)));
@@ -35,8 +35,8 @@ namespace JRgame {
     
  
        
-            JR::Rect rect = { sonictransform->x, sonictransform->y, sonictransform->scaleX,  sonictransform->scaleY };
-            renderer->DrawSpriteImmediate(*tex, rect);
+           
+        sonictex->DrawSprite(engine, sonictransform);
         
         renderer->PresentFrame();
     }
