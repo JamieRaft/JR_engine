@@ -25,6 +25,7 @@ namespace JRgame {
 
     void DemoGame::Render(JR::JREngine& engine) {
       auto sonictex =  obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
+     auto sonictransform = obj.AddComponent<JR::TransformComp>();
      auto tex = sonictex->init(engine);
         const float time = previousTime_ + (currentTime_ - previousTime_);
        
@@ -34,7 +35,7 @@ namespace JRgame {
     
  
        
-            JR::Rect rect = { 100, 100, 64, 64 };
+            JR::Rect rect = { sonictransform->x, sonictransform->y, sonictransform->scaleX,  sonictransform->scaleY };
             renderer->DrawSpriteImmediate(*tex, rect);
         
         renderer->PresentFrame();
