@@ -3,6 +3,7 @@
 
 #include <JREngine.h>
 #include "GameObject.h"
+#include "Keyboard_Input.h"
 #include <cstdint>
 
 namespace JRgame {
@@ -19,13 +20,14 @@ namespace JRgame {
 
     private:
         JR::GameObject obj;
-        
+        JR::Keyboard_Input keyboard;
         
         std::uint8_t red_;
         std::uint8_t green_ = 10;
         std::uint8_t blue_;
         float previousTime_ = 0.0f;
         float currentTime_ = 0.0f;
+     
     };
 
 }

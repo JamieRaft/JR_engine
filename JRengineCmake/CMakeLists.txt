@@ -55,6 +55,7 @@ FetchContent_MakeAvailable(SDL3_image)
 
 
 add_library(JREngine STATIC JREngine/src/JREngine.cpp)
+add_library(Inputs STATIC JREngine/src/Keyboard_Input.cpp)
 add_library(Game STATIC Game/src/Game.cpp )
 add_library(Renderer STATIC JREngine/src/Renderer.cpp )
 add_library(Texture INTERFACE JREngine/include/Texture.h)
@@ -69,6 +70,8 @@ target_include_directories(JREngine PUBLIC JREngine/include)
 target_include_directories(Renderer PUBLIC JREngine/include)
 target_include_directories(TextureSDL PUBLIC JREngine/include)
 target_include_directories(GameObject PUBLIC JREngine/include)
+target_include_directories(Inputs PUBLIC JREngine/include)
+
 
 
 
@@ -78,9 +81,10 @@ target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(JREngine PRIVATE SDL3::SDL3)
 target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(Renderer PRIVATE SDL3::SDL3)
+
 target_link_libraries(Renderer PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(TextureSDL PRIVATE SDL3::SDL3)
-
+target_link_libraries(Inputs PRIVATE SDL3::SDL3)
 
 target_link_libraries(GameApp PUBLIC JREngine)
 
@@ -95,6 +99,8 @@ target_link_libraries(Game PRIVATE Renderer)
 target_link_libraries(Game PRIVATE GameObject)
 target_link_libraries(Game PRIVATE TransformComp)
 target_link_libraries(Game PRIVATE TextureComp)
+target_link_libraries(Game PRIVATE Inputs)
+
 
 
 if(WIN32)
