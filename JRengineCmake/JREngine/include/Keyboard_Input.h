@@ -10,6 +10,11 @@ namespace JR {
 		S, 
 		D 
 	};
+	enum ActionType {
+		Press,
+		Hold,
+		Release
+	};
 	class Keyboard_Input
 	{
 	public:
@@ -22,11 +27,12 @@ namespace JR {
 		bool isKeyReleased(Keys key);
 
 		void setAction(Keys key,std::string actionName);
-		bool checkAction(std::string actionName);
+		bool checkAction(std::string actionName,ActionType actiontype);
 
 
 	private:
 		std::map<std::string,Keys> actions;
+		std::array<bool, 512> previousKeystate_{ };
 
 	};
 

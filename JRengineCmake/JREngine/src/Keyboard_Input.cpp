@@ -29,27 +29,44 @@ namespace JR {
 	}
 	bool Keyboard_Input::isKeyReleased(Keys key) {
 		const bool* current = SDL_GetKeyboardState(nullptr);
-		return !current[ToScancode(key)] /*&&previousKeystate_[ToScancode(key)]*/;
+		return !current[ToScancode(key)] &&previousKeystate_[ToScancode(key)];
 	}
 	bool Keyboard_Input::isKeyPressed(Keys key) {
 		const bool* current = SDL_GetKeyboardState(nullptr);
 
-		return current[ToScancode(key)] /*&&!previousKeystate_[ToScancode(key)]*/;
+		return current[ToScancode(key)] &&!previousKeystate_[ToScancode(key)];
 		return false;
 	}
 	
 	void Keyboard_Input::Update() {
+		const bool* current = SDL_GetKeyboardState(nullptr);
 
+		for (int i = 0; i < SDL_SCANCODE_COUNT; ++i)
+			previousKeystate_[i] = current[i];
 	}
 	
 	void Keyboard_Input::setAction(Keys key, std::string actionName) {
 		
 		actions[actionName] = key;
 	}
-	bool Keyboard_Input::checkAction(std::string actionName) {
+	bool Keyboard_Input::checkAction(std::string actionName,ActionType actiontype) {
 		auto it = actions.find(actionName);
 		if (it != actions.end()) {
-			return isKeyDown(it->second);
+			switch (actiontype)
+			{
+			case JR::Press:
+				return isKeyPressed(it->second);
+				break;
+			case JR::Hold:
+				return isKeyDown(it->second);
+				break;
+			case JR::Release:
+				return isKeyReleased(it->second);
+				break;
+			default:
+				break;
+			}
+			
 		}
 		return false;
 	}

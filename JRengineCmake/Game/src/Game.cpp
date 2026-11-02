@@ -10,6 +10,8 @@ namespace JRgame {
 
     DemoGame::DemoGame(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept
         : red_(red), green_(green), blue_(blue) {
+        obj.AddComponent<JR::TransformComp>();
+        keyboard.setAction(JR::Keys::D, "MoveRight");
     }
 
     bool DemoGame::Start(JR::JREngine& engine) {
@@ -20,16 +22,17 @@ namespace JRgame {
     }
 
     void DemoGame::FixedUpdate(JR::JREngine&, float seconds) {
+        keyboard.Update();
         previousTime_ = currentTime_;
         currentTime_ += seconds;
-       keyboard.setAction(JR::Keys::A, "MoveLeft");
+   
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
         auto sonictex =  obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
-        auto sonictransform = obj.AddComponent<JR::TransformComp>();
-        if (keyboard.checkAction("MoveLeft")) {
-            sonictransform->x -= 1;
+        auto sonictransform = obj.GetComponent<JR::TransformComp>();
+        if (keyboard.checkAction("MoveRight",JR::Press)) {
+            sonictransform->x += 1;
         }
         sonictex->init(engine);
         const float time = previousTime_ + (currentTime_ - previousTime_);
