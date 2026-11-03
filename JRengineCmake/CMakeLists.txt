@@ -52,7 +52,18 @@ FetchContent_Declare(SDL3_image
     GIT_SUBMODULES ""
 )
 FetchContent_MakeAvailable(SDL3_image)
+FetchContent_Declare(
+  box2d
+  GIT_REPOSITORY https://github.com/erincatto/box2d
+  GIT_TAG        v2.4.1 # Use the latest stable tag or main
+)
 
+# Optional: Disable Box2D's internal unit tests and documentation to speed up your build
+set(BOX2D_BUILD_UNIT_TESTS OFF CACHE INTERNAL "")
+set(BOX2D_BUILD_DOCS OFF CACHE INTERNAL "")
+
+# 3. Make Box2D available to your project
+FetchContent_MakeAvailable(box2d)
 
 add_library(JREngine STATIC JREngine/src/JREngine.cpp)
 add_library(Inputs STATIC JREngine/src/Keyboard_Input.cpp)
@@ -80,6 +91,7 @@ target_include_directories(Game PUBLIC Game/include)
 target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(JREngine PRIVATE SDL3::SDL3)
 target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
+target_link_libraries(JREngine PRIVATE box2d)
 target_link_libraries(Renderer PRIVATE SDL3::SDL3)
 
 target_link_libraries(Renderer PRIVATE SDL3_image::SDL3_image)
@@ -108,6 +120,7 @@ if(WIN32)
 		COMMAND ${CMAKE_COMMAND} -E copy_if_different
 			$<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:GameApp>
             $<TARGET_FILE:SDL3_image::SDL3_image> $<TARGET_FILE_DIR:GameApp>  
+			   $<TARGET_FILE:box2d> $<TARGET_FILE_DIR:GameApp>  
 		VERBATIM)
 	 
 		add_custom_command(TARGET GameApp POST_BUILD
