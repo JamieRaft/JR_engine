@@ -11,8 +11,11 @@ namespace JRgame {
     DemoGame::DemoGame(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept
         : red_(red), green_(green), blue_(blue) {
         obj.AddComponent<JR::TransformComp>();
+        obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
         keyboard.setAction(JR::Keys::D, "MoveRight");
         keyboard.setAction(JR::Keys::S, "MoveDown");
+        keyboard.setAction(JR::Keys::W, "MoveUp");
+        keyboard.setAction(JR::Keys::A, "MoveLeft");
     }
 
     bool DemoGame::Start(JR::JREngine& engine) {
@@ -30,13 +33,19 @@ namespace JRgame {
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
-        auto sonictex =  obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
+        auto sonictex = obj.GetComponent<JR::TextureComp>();
         auto sonictransform = obj.GetComponent<JR::TransformComp>();
         if (keyboard.checkAction("MoveRight",JR::Hold)) {
             sonictransform->x += 1;
         }
-        else if (keyboard.checkAction("MoveDown", JR::Hold)) {
+         if (keyboard.checkAction("MoveDown", JR::Hold)) {
             sonictransform->y += 1;
+        }
+        if (keyboard.checkAction("MoveUp", JR::Hold)) {
+            sonictransform->y -= 1;
+        }
+        if (keyboard.checkAction("MoveLeft", JR::Hold)) {
+            sonictransform->x -= 1;
         }
         sonictex->init(engine);
         const float time = previousTime_ + (currentTime_ - previousTime_);
