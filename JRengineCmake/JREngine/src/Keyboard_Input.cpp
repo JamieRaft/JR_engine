@@ -44,7 +44,7 @@ namespace JR {
 		for (int i = 0; i < SDL_SCANCODE_COUNT; ++i)
 			previousKeystate_[i] = current[i];
 	}
-	
+	  
 	void Keyboard_Input::setAction(Keys key, std::string actionName) {
 		
 		actions[actionName] = key;
