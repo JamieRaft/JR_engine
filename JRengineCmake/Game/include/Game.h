@@ -5,6 +5,7 @@
 #include "GameObject.h"
 #include "Keyboard_Input.h"
 #include <cstdint>
+#include <vector>
 
 namespace JRgame {
 
@@ -20,6 +21,7 @@ namespace JRgame {
 
     private:
         JR::GameObject obj;
+        std::vector<std::unique_ptr<JR::GameObject>> grassBlocks;
         JR::Keyboard_Input keyboard;
         
         std::uint8_t red_;

@@ -12,6 +12,21 @@ namespace JRgame {
         : red_(red), green_(green), blue_(blue) {
         obj.AddComponent<JR::TransformComp>();
         obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
+        int numBlocks = 10; // Number of grass blocks
+        int startX = 100;   // Starting x position
+        int y = 500;        // Y position for the row
+        int blockWidth = 64; 
+
+        for (int i = 0; i < numBlocks; ++i) {
+            auto grassObj = std::make_unique<JR::GameObject>();
+            auto transform = grassObj->AddComponent<JR::TransformComp>();
+            transform->x += i * transform->scaleX;
+            transform->y = y;
+          
+            grassObj->AddComponent<JR::TextureComp>("Resources/grass_block.png");
+            grassBlocks.push_back(std::move(grassObj));
+        }
+        
         keyboard.setAction(JR::Keys::D, "MoveRight");
         keyboard.setAction(JR::Keys::S, "MoveDown");
         keyboard.setAction(JR::Keys::W, "MoveUp");
@@ -35,6 +50,7 @@ namespace JRgame {
     void DemoGame::Render(JR::JREngine& engine) {
         auto sonictex = obj.GetComponent<JR::TextureComp>();
         auto sonictransform = obj.GetComponent<JR::TransformComp>();
+   
         if (keyboard.checkAction("MoveRight",JR::Hold)) {
             sonictransform->x += 1;
         }
@@ -47,18 +63,24 @@ namespace JRgame {
         if (keyboard.checkAction("MoveLeft", JR::Hold)) {
             sonictransform->x -= 1;
         }
+  
         sonictex->init(engine);
+     
         const float time = previousTime_ + (currentTime_ - previousTime_);
        
         const int glow = static_cast<int>(16.0f * (1.0f + std::sin(time)));
         auto renderer = engine.GetRenderer();
         renderer->Clear(red_, green_, static_cast<std::uint8_t>(std::min(255, int(blue_) + glow)));
     
- 
-       
-           
+        for (auto& grassObj : grassBlocks) {
+            auto tex = grassObj->GetComponent<JR::TextureComp>();
+            auto transform = grassObj->GetComponent<JR::TransformComp>();
+            tex->init(engine);
+            tex->DrawSprite(engine, transform);
+        }
+  
         sonictex->DrawSprite(engine, sonictransform);
-        
+  
         renderer->PresentFrame();
     }
 

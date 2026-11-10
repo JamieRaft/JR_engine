@@ -31,7 +31,7 @@ namespace JR {
 
 
 	private:
-		std::map<std::string,Keys,ActionType> actions;
+		std::map<std::string,Keys> actions;
 		std::array<bool, 512> previousKeystate_{ };
 
 	};
