@@ -2,7 +2,7 @@
 
 
 #include <SDL3/SDL.h>
-#include <box2d/box2d.h>
+
 #include <algorithm>
 #include <chrono>
 #include <cstdio>

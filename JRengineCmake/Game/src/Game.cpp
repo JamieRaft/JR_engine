@@ -3,19 +3,25 @@
 #include <algorithm>
 #include "Components/TransformComp.h"
 #include "Components/TextureComp.h"
+#include "Components/PhysicsComp.h"
 #include "Keyboard_Input.h"
 #include <cmath>
+#include "box2d/box2d.h"
 
 namespace JRgame {
 
     DemoGame::DemoGame(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept
         : red_(red), green_(green), blue_(blue) {
+        b2WorldDef worldDef = b2DefaultWorldDef();
+        worldDef.gravity = { 0,-9.8 };
+        b2WorldId worldid = b2CreateWorld(&worldDef);
         obj.AddComponent<JR::TransformComp>();
         obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
+        obj.AddComponent<JR::PhysicsComp>();
         int numBlocks = 10; // Number of grass blocks
         int startX = 100;   // Starting x position
         int y = 500;        // Y position for the row
-        int blockWidth = 64; 
+
 
         for (int i = 0; i < numBlocks; ++i) {
             auto grassObj = std::make_unique<JR::GameObject>();

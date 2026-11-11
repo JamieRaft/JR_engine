@@ -55,10 +55,10 @@ FetchContent_MakeAvailable(SDL3_image)
 FetchContent_Declare(
   box2d
   GIT_REPOSITORY https://github.com/erincatto/box2d
-  GIT_TAG        v2.4.1 # Use the latest stable tag or main
+  GIT_TAG        v3.2.0 # Use the latest stable tag or main
 )
 
-# Optional: Disable Box2D's internal unit tests and documentation to speed up your build
+
 set(BOX2D_BUILD_UNIT_TESTS OFF CACHE INTERNAL "")
 set(BOX2D_BUILD_DOCS OFF CACHE INTERNAL "")
 
@@ -73,6 +73,7 @@ add_library(Texture INTERFACE JREngine/include/Texture.h)
 add_library(Components INTERFACE JREngine/include/Components/Components.h)
 add_library(TransformComp INTERFACE JREngine/include/Components/TransformComp.h)
 add_library(TextureComp INTERFACE JREngine/include/Components/TextureComp.h)
+add_library(PhysicsComp INTERFACE JREngine/include/Components/PhysicsComp.h)
 add_library(TextureSDL STATIC JREngine/src/TextureSDL.cpp)
 add_library(GameObject STATIC JREngine/src/GameObject.cpp)
 add_executable(GameApp GameApp/src/GameApp.cpp)
@@ -91,7 +92,7 @@ target_include_directories(Game PUBLIC Game/include)
 target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(JREngine PRIVATE SDL3::SDL3)
 target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
-target_link_libraries(JREngine PRIVATE box2d)
+target_link_libraries(Game PRIVATE box2d)
 target_link_libraries(Renderer PRIVATE SDL3::SDL3)
 
 target_link_libraries(Renderer PRIVATE SDL3_image::SDL3_image)
@@ -106,6 +107,7 @@ target_link_libraries(TransformComp INTERFACE Components)
 target_link_libraries(JREngine PUBLIC Renderer)
 target_link_libraries(Renderer PUBLIC TextureSDL)
 
+target_link_libraries(PhysicsComp INTERFACE box2d)
 target_link_libraries(TextureComp INTERFACE Renderer)
 target_link_libraries(Game PRIVATE Renderer)
 target_link_libraries(Game PRIVATE GameObject)
