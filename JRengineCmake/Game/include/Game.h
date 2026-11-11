@@ -4,6 +4,7 @@
 #include <JREngine.h>
 #include "GameObject.h"
 #include "Keyboard_Input.h"
+#include "PhysicsSystem.h"
 #include <cstdint>
 #include <vector>
 
@@ -21,9 +22,10 @@ namespace JRgame {
 
     private:
         JR::GameObject obj;
+        JR::PhysicsSystem physics;
         std::vector<std::unique_ptr<JR::GameObject>> grassBlocks;
         JR::Keyboard_Input keyboard;
-        
+  
         std::uint8_t red_;
         std::uint8_t green_ = 10;
         std::uint8_t blue_;

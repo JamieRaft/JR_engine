@@ -31,7 +31,7 @@ FetchContent_Declare(
 )
 
 
-
+ 
 
 FetchContent_MakeAvailable(SDL3)
 
@@ -66,6 +66,7 @@ set(BOX2D_BUILD_DOCS OFF CACHE INTERNAL "")
 FetchContent_MakeAvailable(box2d)
 
 add_library(JREngine STATIC JREngine/src/JREngine.cpp)
+add_library(PhysicsSystem STATIC JREngine/src/PhysicsSystem.cpp)
 add_library(Inputs STATIC JREngine/src/Keyboard_Input.cpp)
 add_library(Game STATIC Game/src/Game.cpp )
 add_library(Renderer STATIC JREngine/src/Renderer.cpp )
@@ -82,6 +83,7 @@ target_include_directories(JREngine PUBLIC JREngine/include)
 target_include_directories(Renderer PUBLIC JREngine/include)
 target_include_directories(TextureSDL PUBLIC JREngine/include)
 target_include_directories(GameObject PUBLIC JREngine/include)
+target_include_directories(PhysicsSystem PUBLIC JREngine/include)
 target_include_directories(Inputs PUBLIC JREngine/include)
 
 
@@ -108,12 +110,14 @@ target_link_libraries(JREngine PUBLIC Renderer)
 target_link_libraries(Renderer PUBLIC TextureSDL)
 
 target_link_libraries(PhysicsComp INTERFACE box2d)
+target_link_libraries(PhysicsSystem PUBLIC box2d)
 target_link_libraries(TextureComp INTERFACE Renderer)
 target_link_libraries(Game PRIVATE Renderer)
 target_link_libraries(Game PRIVATE GameObject)
 target_link_libraries(Game PRIVATE TransformComp)
 target_link_libraries(Game PRIVATE TextureComp)
 target_link_libraries(Game PRIVATE Inputs)
+target_link_libraries(Game PRIVATE PhysicsSystem)
 
 
 

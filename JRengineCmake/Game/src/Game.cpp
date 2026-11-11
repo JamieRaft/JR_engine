@@ -13,9 +13,9 @@ namespace JRgame {
     DemoGame::DemoGame(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept
         : red_(red), green_(green), blue_(blue) {
         b2WorldDef worldDef = b2DefaultWorldDef();
-        worldDef.gravity = { 0,-9.8 };
+        worldDef.gravity = { 0,200 };
         b2WorldId worldid = b2CreateWorld(&worldDef);
-        obj.AddComponent<JR::TransformComp>();
+      auto* texture =  obj.AddComponent<JR::TransformComp>();
         obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
         obj.AddComponent<JR::PhysicsComp>();
         int numBlocks = 10; // Number of grass blocks
@@ -50,7 +50,7 @@ namespace JRgame {
         keyboard.Update();
         previousTime_ = currentTime_;
         currentTime_ += seconds;
-   
+        physics.Update( worldid ,seconds);
     }
 
     void DemoGame::Render(JR::JREngine& engine) {

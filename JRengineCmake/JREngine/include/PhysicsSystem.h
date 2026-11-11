@@ -1,0 +1,18 @@
+
+#include "Components/TransformComp.h"
+#include "Components/PhysicsComp.h"
+namespace JR {
+	class PhysicsSystem {
+	public:
+
+		void InitalisePhysicsBody(b2WorldId world, TransformComp& transform, PhysicsComp& physics);
+	
+		void Update(b2WorldId& world,float time);
+	private:
+		static constexpr float FixedTime = 1 / 60;
+		float accumulator = 0;
+	
+};
+
+
+}
