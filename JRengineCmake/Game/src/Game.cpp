@@ -14,20 +14,20 @@ namespace JRgame {
         : red_(red), green_(green), blue_(blue) {
         b2WorldDef worldDef = b2DefaultWorldDef();
         worldDef.gravity = { 0,200 };
-        b2WorldId worldid = b2CreateWorld(&worldDef);
+        worldid = b2CreateWorld(&worldDef);
+       
       auto* texture =  obj.AddComponent<JR::TransformComp>();
         obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
         obj.AddComponent<JR::PhysicsComp>();
+        auto sonicTransform = obj.GetComponent<JR::TransformComp>();
+        auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
         int numBlocks = 10; // Number of grass blocks
-        int startX = 100;   // Starting x position
-        int y = 500;        // Y position for the row
-
-
+        physics.InitalisePhysicsBody(worldid, *sonicTransform, *sonicphysics);
         for (int i = 0; i < numBlocks; ++i) {
             auto grassObj = std::make_unique<JR::GameObject>();
             auto transform = grassObj->AddComponent<JR::TransformComp>();
             transform->x += i * transform->scaleX;
-            transform->y = y;
+            transform->y = 500;
           
             grassObj->AddComponent<JR::TextureComp>("Resources/grass_block.png");
             grassBlocks.push_back(std::move(grassObj));
@@ -50,7 +50,7 @@ namespace JRgame {
         keyboard.Update();
         previousTime_ = currentTime_;
         currentTime_ += seconds;
-        physics.Update( worldid ,seconds);
+  /*      physics.Update(worldid,seconds);*/
     }
 
     void DemoGame::Render(JR::JREngine& engine) {

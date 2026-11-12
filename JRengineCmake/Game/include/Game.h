@@ -25,7 +25,7 @@ namespace JRgame {
         JR::PhysicsSystem physics;
         std::vector<std::unique_ptr<JR::GameObject>> grassBlocks;
         JR::Keyboard_Input keyboard;
-  
+        b2WorldId worldid;
         std::uint8_t red_;
         std::uint8_t green_ = 10;
         std::uint8_t blue_;
