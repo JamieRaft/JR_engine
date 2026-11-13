@@ -11,7 +11,7 @@ namespace JR {
 
 		void Update(b2WorldId& world, float time);
 	private:
-		static constexpr float FixedTime = 1 / 60;
+		static constexpr float FixedTime = 1.f / 60.f;
 		float accumulator = 0;
 
 	};

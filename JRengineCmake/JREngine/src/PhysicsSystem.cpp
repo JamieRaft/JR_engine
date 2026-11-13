@@ -9,6 +9,7 @@ namespace JR {
 		body.position = { transform.x,transform.y };
 
 		physics.bodyid = b2CreateBody(world, &body);
+		
 		b2Polygon hitbox = b2MakeBox(transform.scaleX * 0.5, transform.scaleY * 0.5);
 		b2ShapeDef shape = b2DefaultShapeDef();
 		shape.density = physics.density;

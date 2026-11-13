@@ -13,7 +13,7 @@ namespace JRgame {
     DemoGame::DemoGame(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept
         : red_(red), green_(green), blue_(blue) {
         b2WorldDef worldDef = b2DefaultWorldDef();
-        worldDef.gravity = { 0,200 };
+        worldDef.gravity = { 0,9.8 };
         worldid = b2CreateWorld(&worldDef);
        
       auto* texture =  obj.AddComponent<JR::TransformComp>();
@@ -48,28 +48,42 @@ namespace JRgame {
 
     void DemoGame::FixedUpdate(JR::JREngine&, float seconds) {
         keyboard.Update();
+        physics.Update(worldid, seconds);
         previousTime_ = currentTime_;
         currentTime_ += seconds;
-  /*      physics.Update(worldid,seconds);*/
+        auto sonictransform = obj.GetComponent<JR::TransformComp>();
+        auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
+        b2Vec2 pos = b2Body_GetPosition(sonicphysics->bodyid);
+        sonictransform->x = pos.x;
+        sonictransform->y = pos.y;
+        std::cout << sonictransform->x << "" << sonictransform->y << std::endl;
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
+        moving = false;
+        std::cout << "lets go";
         auto sonictex = obj.GetComponent<JR::TextureComp>();
         auto sonictransform = obj.GetComponent<JR::TransformComp>();
-   
-        if (keyboard.checkAction("MoveRight",JR::Hold)) {
-            sonictransform->x += 1;
-        }
-         if (keyboard.checkAction("MoveDown", JR::Hold)) {
-            sonictransform->y += 1;
-        }
-        if (keyboard.checkAction("MoveUp", JR::Hold)) {
-            sonictransform->y -= 1;
-        }
-        if (keyboard.checkAction("MoveLeft", JR::Hold)) {
-            sonictransform->x -= 1;
-        }
+        auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
+      auto velocity =  b2Body_GetLinearVelocity(sonicphysics->bodyid);
+      std::cout << sonictransform->x << "" << sonictransform->y << std::endl;
+      if (keyboard.checkAction("MoveRight", JR::Hold)) {
+      
+          velocity.x = 50; 
+      }
+      else if (keyboard.checkAction("MoveLeft", JR::Hold) ) {
+        
+              velocity.x = -50;
+          
   
+      }
+      if(moving == false){
+
+          velocity.x = 0;
+      }
+      std::cout << velocity.x << "" << velocity.y << std::endl;
+      b2Body_SetLinearVelocity(sonicphysics->bodyid, velocity);
+   
         sonictex->init(engine);
      
         const float time = previousTime_ + (currentTime_ - previousTime_);

@@ -31,6 +31,7 @@ namespace JRgame {
         std::uint8_t blue_;
         float previousTime_ = 0.0f;
         float currentTime_ = 0.0f;
+        bool moving = false;
      
     };
 
