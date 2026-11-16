@@ -26,9 +26,11 @@ namespace JRgame {
         for (int i = 0; i < numBlocks; ++i) {
             auto grassObj = std::make_unique<JR::GameObject>();
             auto transform = grassObj->AddComponent<JR::TransformComp>();
+           auto Physics= grassObj->AddComponent<JR::PhysicsComp>();
+           Physics->type = b2_staticBody;
             transform->x += i * transform->scaleX;
             transform->y = 500;
-          
+            physics.InitalisePhysicsBody(worldid, *transform, *Physics);
             grassObj->AddComponent<JR::TextureComp>("Resources/grass_block.png");
             grassBlocks.push_back(std::move(grassObj));
         }
@@ -56,25 +58,26 @@ namespace JRgame {
         b2Vec2 pos = b2Body_GetPosition(sonicphysics->bodyid);
         sonictransform->x = pos.x;
         sonictransform->y = pos.y;
-        std::cout << sonictransform->x << "" << sonictransform->y << std::endl;
+
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
         moving = false;
-        std::cout << "lets go";
+
         auto sonictex = obj.GetComponent<JR::TextureComp>();
         auto sonictransform = obj.GetComponent<JR::TransformComp>();
         auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
       auto velocity =  b2Body_GetLinearVelocity(sonicphysics->bodyid);
-      std::cout << sonictransform->x << "" << sonictransform->y << std::endl;
+
       if (keyboard.checkAction("MoveRight", JR::Hold)) {
       
           velocity.x = 50; 
+          moving = true;
       }
       else if (keyboard.checkAction("MoveLeft", JR::Hold) ) {
         
               velocity.x = -50;
-          
+              moving = true;
   
       }
       if(moving == false){
