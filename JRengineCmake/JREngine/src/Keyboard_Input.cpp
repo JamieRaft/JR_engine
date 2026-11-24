@@ -6,11 +6,37 @@ namespace JR {
 	{
 		switch (key)
 		{
+		case JR::Keys::W:   return SDL_SCANCODE_W;
+		case JR::Keys::Q:   return SDL_SCANCODE_Q;
+		case JR::Keys::E:   return SDL_SCANCODE_E;
+		case JR::Keys::R:   return SDL_SCANCODE_R;
+		case JR::Keys::T:   return SDL_SCANCODE_T;
+		case JR::Keys::Y:   return SDL_SCANCODE_Y;
+		case JR::Keys::U:   return SDL_SCANCODE_U;
+		case JR::Keys::I:   return SDL_SCANCODE_I;
+		case JR::Keys::O:   return SDL_SCANCODE_O;
+		case JR::Keys::P:   return SDL_SCANCODE_P;
 		case JR::Keys::A:   return SDL_SCANCODE_A;
-		case JR::Keys::W:  return SDL_SCANCODE_W;
-		case JR::Keys::S:     return SDL_SCANCODE_S;
+		case JR::Keys::S:   return SDL_SCANCODE_S;
 		case JR::Keys::D:   return SDL_SCANCODE_D;
-
+		case JR::Keys::F:   return SDL_SCANCODE_F;
+		case JR::Keys::G:   return SDL_SCANCODE_G;
+		case JR::Keys::H:   return SDL_SCANCODE_H;
+		case JR::Keys::J:   return SDL_SCANCODE_J;
+		case JR::Keys::K:   return SDL_SCANCODE_K;
+		case JR::Keys::L:   return SDL_SCANCODE_L;
+		case JR::Keys::Z:   return SDL_SCANCODE_Z;
+		case JR::Keys::X:   return SDL_SCANCODE_X;
+		case JR::Keys::C:   return SDL_SCANCODE_C;
+		case JR::Keys::V:   return SDL_SCANCODE_V;
+		case JR::Keys::B:   return SDL_SCANCODE_B;
+		case JR::Keys::N:   return SDL_SCANCODE_N;
+		case JR::Keys::M:   return SDL_SCANCODE_M;
+		case JR::Keys::RightArrow:   return SDL_SCANCODE_RIGHT;
+		case JR::Keys::LeftArrow:   return SDL_SCANCODE_LEFT;
+		case JR::Keys::UpArrow:   return SDL_SCANCODE_UP;
+		case JR::Keys::DownArrow:   return SDL_SCANCODE_DOWN;
+		case JR::Keys::SpaceBar:   return SDL_SCANCODE_SPACE;
 		}
 
 		return SDL_SCANCODE_UNKNOWN;

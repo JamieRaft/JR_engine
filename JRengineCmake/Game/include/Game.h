@@ -5,6 +5,7 @@
 #include "GameObject.h"
 #include "Keyboard_Input.h"
 #include "PhysicsSystem.h"
+#include "PlayerMovementSystem.h"
 #include <cstdint>
 #include <vector>
 
@@ -29,9 +30,11 @@ namespace JRgame {
         std::uint8_t red_;
         std::uint8_t green_ = 10;
         std::uint8_t blue_;
+        std::unique_ptr<PlayerMovementSystem> playerMovement;
         float previousTime_ = 0.0f;
         float currentTime_ = 0.0f;
         bool moving = false;
+       
      
     };
 

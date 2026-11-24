@@ -7,10 +7,11 @@ namespace JR {
     class PhysicsComp : public Component {
      
      public:
+         
             b2BodyId bodyid = b2_nullBodyId;
             b2BodyType type = b2_dynamicBody;
             float density = 1.0f;
-            float friction;
+            float friction = 0.8f;
 
          
     };

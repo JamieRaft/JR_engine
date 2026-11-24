@@ -7,8 +7,11 @@ namespace JR {
 		b2BodyDef body = b2DefaultBodyDef();
 		body.type = physics.type;
 		body.position = { transform.x,transform.y };
-
+		
 		physics.bodyid = b2CreateBody(world, &body);
+		if (body.type == b2_dynamicBody) {
+			b2Body_SetAwake(physics.bodyid, true);
+		}
 		
 		b2Polygon hitbox = b2MakeBox(transform.scaleX * 0.5, transform.scaleY * 0.5);
 		b2ShapeDef shape = b2DefaultShapeDef();

@@ -13,7 +13,7 @@ namespace JRgame {
     DemoGame::DemoGame(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept
         : red_(red), green_(green), blue_(blue) {
         b2WorldDef worldDef = b2DefaultWorldDef();
-        worldDef.gravity = { 0,9.8 };
+        worldDef.gravity = { 0,80 };
         worldid = b2CreateWorld(&worldDef);
        
       auto* texture =  obj.AddComponent<JR::TransformComp>();
@@ -39,6 +39,7 @@ namespace JRgame {
         keyboard.setAction(JR::Keys::S, "MoveDown");
         keyboard.setAction(JR::Keys::W, "MoveUp");
         keyboard.setAction(JR::Keys::A, "MoveLeft");
+        playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
     }
 
     bool DemoGame::Start(JR::JREngine& engine) {
@@ -51,6 +52,7 @@ namespace JRgame {
     void DemoGame::FixedUpdate(JR::JREngine&, float seconds) {
         keyboard.Update();
         physics.Update(worldid, seconds);
+        playerMovement->Update();
         previousTime_ = currentTime_;
         currentTime_ += seconds;
         auto sonictransform = obj.GetComponent<JR::TransformComp>();
@@ -67,25 +69,11 @@ namespace JRgame {
         auto sonictex = obj.GetComponent<JR::TextureComp>();
         auto sonictransform = obj.GetComponent<JR::TransformComp>();
         auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
-      auto velocity =  b2Body_GetLinearVelocity(sonicphysics->bodyid);
+        b2Vec2 force = { 0.0f, 0.0f };
+        const float moveForce = 500000.0f; // Tune this value for desired acceleration
 
-      if (keyboard.checkAction("MoveRight", JR::Hold)) {
-      
-          velocity.x = 50; 
-          moving = true;
-      }
-      else if (keyboard.checkAction("MoveLeft", JR::Hold) ) {
+
         
-              velocity.x = -50;
-              moving = true;
-  
-      }
-      if(moving == false){
-
-          velocity.x = 0;
-      }
-      std::cout << velocity.x << "" << velocity.y << std::endl;
-      b2Body_SetLinearVelocity(sonicphysics->bodyid, velocity);
    
         sonictex->init(engine);
      

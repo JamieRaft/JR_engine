@@ -1,0 +1,18 @@
+#pragma once
+#include "Components/PhysicsComp.h"
+#include "Keyboard_Input.h"
+
+class PlayerMovementSystem {
+public:
+    PlayerMovementSystem(JR::PhysicsComp* physics, JR::Keyboard_Input* keyboard)
+        : physics_(physics), keyboard_(keyboard) {
+    }
+
+    void Update();
+
+private:
+    JR::PhysicsComp* physics_;
+    
+    JR::Keyboard_Input* keyboard_;
+    const float moveForce_ = 500000.0f;
+};
