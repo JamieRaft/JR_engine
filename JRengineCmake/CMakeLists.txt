@@ -52,6 +52,16 @@ FetchContent_Declare(SDL3_image
     GIT_SUBMODULES ""
 )
 FetchContent_MakeAvailable(SDL3_image)
+
+FetchContent_Declare(entt
+	GIT_REPOSITORY https://github.com/skypjack/entt
+
+    GIT_TAG v4.0.0
+	GIT_SHALLOW TRUE
+	SYSTEM
+
+)
+FetchContent_MakeAvailable(entt)
 set(BOX2D_BUILD_UNIT_TESTS OFF CACHE INTERNAL "")
 set(BOX2D_BUILD_DOCS OFF CACHE INTERNAL "")
 FetchContent_Declare(
@@ -93,14 +103,14 @@ target_include_directories(Inputs PUBLIC JREngine/include)
 
 
 
-target_include_directories(Game PUBLIC Game/include)
-target_include_directories(PlayerMovement PUBLIC Game/include  JREngine/include)
+target_include_directories(Game PUBLIC Game/include )
+target_include_directories(PlayerMovement PUBLIC Game/include  JREngine/include )
 target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(Game PUBLIC PlayerMovement)
-target_link_libraries(JREngine PRIVATE SDL3::SDL3)
+target_link_libraries(JREngine PRIVATE SDL3::SDL3 )
 target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(JREngine PRIVATE box2d)
-target_link_libraries(Game PUBLIC box2d)
+target_link_libraries(Game PUBLIC box2d EnTT::EnTT)
 target_link_libraries(PlayerMovement PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE TransformComp)
