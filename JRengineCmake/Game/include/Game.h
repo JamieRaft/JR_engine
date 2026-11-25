@@ -3,7 +3,7 @@
 
 #include <JREngine.h>
 #include "GameObject.h"
-#include <entt/entt.hpp>
+
 #include "Keyboard_Input.h"
 #include "PhysicsSystem.h"
 #include "PlayerMovementSystem.h"
@@ -23,10 +23,10 @@ namespace JRgame {
         void Stop(JR::JREngine& engine) override;
 
     private:
-        entt::registry reg;
-        JR::GameObject obj;
+
+
         JR::PhysicsSystem physics;
-        std::vector<std::unique_ptr<JR::GameObject>> grassBlocks;
+        std::vector<std::unique_ptr<JR::GameObject>> gameobjects;
         JR::Keyboard_Input keyboard;
         b2WorldId worldid;
         std::uint8_t red_;

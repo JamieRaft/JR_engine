@@ -15,12 +15,13 @@ namespace JRgame {
         b2WorldDef worldDef = b2DefaultWorldDef();
         worldDef.gravity = { 0,80 };
         worldid = b2CreateWorld(&worldDef);
-       
-      auto* texture =  obj.AddComponent<JR::TransformComp>();
-        obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
-        obj.AddComponent<JR::PhysicsComp>();
-        auto sonicTransform = obj.GetComponent<JR::TransformComp>();
-        auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
+       auto obj = std::make_unique<JR::GameObject>();
+        obj->AddComponent<JR::TransformComp>();
+        obj->AddComponent<JR::TextureComp>("Resources/Sonic.png");
+        obj->AddComponent<JR::PhysicsComp>();
+        auto sonicTransform = obj->GetComponent<JR::TransformComp>();
+        auto sonicphysics = obj->GetComponent<JR::PhysicsComp>();
+        gameobjects.push_back(std::move(obj));
         int numBlocks = 10; // Number of grass blocks
         physics.InitalisePhysicsBody(worldid, *sonicTransform, *sonicphysics);
         for (int i = 0; i < numBlocks; ++i) {
@@ -32,7 +33,7 @@ namespace JRgame {
             transform->y = 500;
             physics.InitalisePhysicsBody(worldid, *transform, *Physics);
             grassObj->AddComponent<JR::TextureComp>("Resources/grass_block.png");
-            grassBlocks.push_back(std::move(grassObj));
+            gameobjects.push_back(std::move(grassObj));
         }
         
         keyboard.setAction(JR::Keys::D, "MoveRight");
@@ -57,27 +58,24 @@ namespace JRgame {
         keyboard.Update();
         previousTime_ = currentTime_;
         currentTime_ += seconds;
-        auto sonictransform = obj.GetComponent<JR::TransformComp>();
-        auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
-        b2Vec2 pos = b2Body_GetPosition(sonicphysics->bodyid);
-        sonictransform->x = pos.x;
-        sonictransform->y = pos.y;
+
+        for (auto& Obj : gameobjects) {
+            if (Obj->GetComponent<JR::TransformComp>() && Obj->GetComponent<JR::PhysicsComp>()) {
+                auto transform = Obj->GetComponent<JR::TransformComp>();
+                auto physics = Obj->GetComponent<JR::PhysicsComp>();
+                b2Vec2 pos = b2Body_GetPosition(physics->bodyid);
+
+                transform->x = pos.x;
+                transform->y = pos.y;
+            }
+           
+        }
+    
 
     }
 
     void DemoGame::Render(JR::JREngine& engine) {
-        moving = false;
 
-        auto sonictex = obj.GetComponent<JR::TextureComp>();
-        auto sonictransform = obj.GetComponent<JR::TransformComp>();
-        auto sonicphysics = obj.GetComponent<JR::PhysicsComp>();
-        b2Vec2 force = { 0.0f, 0.0f };
-        const float moveForce = 500000.0f; // Tune this value for desired acceleration
-
-
-        
-   
-        sonictex->init(engine);
      
         const float time = previousTime_ + (currentTime_ - previousTime_);
        
@@ -85,17 +83,17 @@ namespace JRgame {
         auto renderer = engine.GetRenderer();
         renderer->Clear(red_, green_, static_cast<std::uint8_t>(std::min(255, int(blue_) + glow)));
     
-        for (auto& grassObj : grassBlocks) {
-            auto tex = grassObj->GetComponent<JR::TextureComp>();
-            auto transform = grassObj->GetComponent<JR::TransformComp>();
+        for (auto& Obj : gameobjects) {
+            auto tex = Obj->GetComponent<JR::TextureComp>();
+            auto transform = Obj->GetComponent<JR::TransformComp>();
             tex->init(engine);
             tex->DrawSprite(engine, transform);
         }
   
-        sonictex->DrawSprite(engine, sonictransform);
+  
   
         renderer->PresentFrame();
-    }
+    } 
 
     void DemoGame::Stop(JR::JREngine&) {}
 
