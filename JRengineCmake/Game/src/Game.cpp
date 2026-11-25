@@ -39,6 +39,7 @@ namespace JRgame {
         keyboard.setAction(JR::Keys::S, "MoveDown");
         keyboard.setAction(JR::Keys::W, "MoveUp");
         keyboard.setAction(JR::Keys::A, "MoveLeft");
+        keyboard.setAction(JR::Keys::SpaceBar, "JUMP");
         playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
     }
 
@@ -50,9 +51,10 @@ namespace JRgame {
     }
 
     void DemoGame::FixedUpdate(JR::JREngine&, float seconds) {
-        keyboard.Update();
+     
         physics.Update(worldid, seconds);
         playerMovement->Update();
+        keyboard.Update();
         previousTime_ = currentTime_;
         currentTime_ += seconds;
         auto sonictransform = obj.GetComponent<JR::TransformComp>();

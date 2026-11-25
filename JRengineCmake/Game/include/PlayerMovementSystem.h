@@ -14,5 +14,6 @@ private:
     JR::PhysicsComp* physics_;
     
     JR::Keyboard_Input* keyboard_;
+    const float jumpImpulse_ = 500000.0f;
     const float moveForce_ = 500000.0f;
 };
