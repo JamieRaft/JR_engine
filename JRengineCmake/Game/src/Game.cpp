@@ -16,7 +16,7 @@ namespace JRgame {
         worldDef.gravity = { 0,80 };
         worldid = b2CreateWorld(&worldDef);
        
-      auto* texture =  obj.AddComponent<JR::TransformComp>();
+        obj.AddComponent<JR::TransformComp>();
         obj.AddComponent<JR::TextureComp>("Resources/Sonic.png");
         obj.AddComponent<JR::PhysicsComp>();
         auto sonicTransform = obj.GetComponent<JR::TransformComp>();

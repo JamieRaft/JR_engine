@@ -1,0 +1,47 @@
+{
+  "name": "Week 8 Example",
+  "objects": [
+    {
+      "name": "Player",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform",
+          "x": 100,
+          "y": 150
+        },
+        {
+          "type": "Texture",
+          "texture": "assets/Sonic.png",
+          "width": 64,
+          "height": 64
+        }
+        {
+          "type": "Physics",
+          "b2BodyId": "b2_nullBodyId;",
+          "b2BodyType": "b2_dynamicBody;",
+          "density":"1.0f;",
+          "friction":"0.8f;"
+
+        }
+      ]
+    },
+    {
+      "name": "Second Sprite",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform",
+          "x": 340,
+          "y": 150
+        },
+        {
+          "type": "Sprite",
+          "texture": "assets/Sonic.png",
+          "width": 64,
+          "height": 64
+        }
+      ]
+    }
+  ]
+}
