@@ -52,6 +52,8 @@ FetchContent_Declare(SDL3_image
     GIT_SUBMODULES ""
 )
 FetchContent_MakeAvailable(SDL3_image)
+
+
 set(BOX2D_BUILD_UNIT_TESTS OFF CACHE INTERNAL "")
 set(BOX2D_BUILD_DOCS OFF CACHE INTERNAL "")
 FetchContent_Declare(
@@ -70,6 +72,7 @@ add_library(JREngine STATIC JREngine/src/JREngine.cpp)
 add_library(PhysicsSystem STATIC JREngine/src/PhysicsSystem.cpp)
 add_library(Inputs STATIC JREngine/src/Keyboard_Input.cpp)
 add_library(Game STATIC Game/src/Game.cpp)
+add_library(Game STATIC Game/src/EntityInitaliser.cpp)
 add_library(PlayerMovement STATIC Game/src/PlayerMovementsystem.cpp)
 add_library(Renderer STATIC JREngine/src/Renderer.cpp )
 add_library(Texture INTERFACE JREngine/include/Texture.h)
@@ -93,11 +96,11 @@ target_include_directories(Inputs PUBLIC JREngine/include)
 
 
 
-target_include_directories(Game PUBLIC Game/include)
-target_include_directories(PlayerMovement PUBLIC Game/include  JREngine/include)
+target_include_directories(Game PUBLIC Game/include )
+target_include_directories(PlayerMovement PUBLIC Game/include  JREngine/include )
 target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(Game PUBLIC PlayerMovement)
-target_link_libraries(JREngine PRIVATE SDL3::SDL3)
+target_link_libraries(JREngine PRIVATE SDL3::SDL3 )
 target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(JREngine PRIVATE box2d)
 target_link_libraries(Game PUBLIC box2d)
