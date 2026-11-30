@@ -1,5 +1,42 @@
 {
   "name": "Week 8 Example",
+  "tilemap": {
+    "tileSize": 64,
+    "startX": 0,
+    "startY": 400,
+    "tiles": {
+      "1": {
+        "components": [
+
+          {
+            "type": "Texture",
+            "texture": "Resources/grass_block.png",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "type": "Physics",
+            "b2BodyId": "b2_nullBodyId",
+            "b2BodyType": "staticBody",
+            "density": 1,
+            "friction": 0.8
+
+          }
+        ]
+      }
+    },
+
+
+    "grid": [
+
+
+
+      [ 1, 1, 1, 1, 0, 0, 1, 1, 1, 1 ],
+        
+       [ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+      ]
+    ]
+  },
   "objects": [
     {
       "name": "Player",
@@ -25,32 +62,12 @@
 
         }
       ]
-    },
-    
-    {
-      "name": "Ground",
-      "active": true,
-      "components": [
-        {
-          "type": "Transform",
-          "x": 340,
-          "y": 150
-        },
-        {
-          "type": "Texture",
-          "texture": "Resources/grass_block.png",
-          "width": 64,
-          "height": 64
-        },
-        {
-          "type": "Physics",
-          "b2BodyId": "b2_nullBodyId",
-          "b2BodyType": "staticBody",
-          "density": 1,
-          "friction": 0.8
-
-        }
-      ]
     }
+
+    
+      
+     
+      
+    
   ]
 }

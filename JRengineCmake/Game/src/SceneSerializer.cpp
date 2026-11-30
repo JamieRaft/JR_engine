@@ -18,6 +18,56 @@ namespace JRgame {
             const auto data = json::parse(file);
        
             JR::Scene scene(data.at("name").get<std::string>());
+            if (data.contains("tilemap")) {
+                const auto& tm = data["tilemap"];
+                int tileSize = tm.value("tileSize", 64);
+                float startX = tm.value("startX", 0.0f);
+                float startY = tm.value("startY", 0.0f);
+                const auto& tiles = tm.at("tiles");
+                const auto& grid = tm.at("grid");
+
+                for (size_t row = 0; row < grid.size(); ++row) {
+                    for (size_t col = 0; col < grid[row].size(); ++col) {
+                        int tileId = grid[row][col].get<int>();
+                        if (tileId == 0) continue; 
+
+                        std::string key = std::to_string(tileId);
+                        if (!tiles.contains(key)) continue;
+
+                        const auto& blueprint = tiles[key];
+                        std::string baseName = blueprint.value("name", "Tile");
+                        auto& tileObj = scene.CreateObject(baseName + "_" + std::to_string(row) + "_" + std::to_string(col));
+
+                        auto* transform = tileObj.AddComponent<JR::TransformComp>();
+                        transform->x = startX + (col * tileSize);
+                        transform->y = startY + (row * tileSize);
+
+                        for (const auto& comp : blueprint["components"]) {
+                            std::string type = comp["type"];
+                            if (type == "Texture") {
+                                std::string texturepath = comp.value("texture", "");
+                                auto* texture = tileObj.AddComponent<JR::TextureComp>(texturepath);
+                                texture->texturePath = texturepath;
+                            }
+                            else if (type == "Physics") {
+                                auto* physics = tileObj.AddComponent<JR::PhysicsComp>();
+                                physics->density = comp.value("density", 0.0f);
+
+                                std::string bodyTypeStr = comp.value("b2BodyType", "");
+                                if (bodyTypeStr == "staticBody") {
+                                    physics->type = b2_staticBody;
+                                }
+                                else if (bodyTypeStr == "dynamicBody") {
+                                    physics->type = b2_dynamicBody;
+                                }
+                                else {
+                                    throw std::runtime_error("Invalid b2BodyType value: " + bodyTypeStr);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
 
             for (const auto& item : data["objects"]) {
                 auto& object = scene.CreateObject(item["name"].get<std::string>());

@@ -46,7 +46,7 @@ namespace JRgame {
 
     bool DemoGame::Start(JR::JREngine& engine) {
         b2WorldDef worldDef = b2DefaultWorldDef();
-        worldDef.gravity = { 0,80 };
+        worldDef.gravity = { 0,100 };
         worldid = b2CreateWorld(&worldDef);
         _Scene = SceneSerializer::FromJson(
            "Resources/Scenes/Example.json",physics,worldid);
