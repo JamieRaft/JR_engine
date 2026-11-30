@@ -9,9 +9,12 @@ namespace JR {
 	
 
 	private:
-	
+		std::string Name;
 		std::vector<std::unique_ptr<JR::Component>> components;
 	public:
+		GameObject::GameObject(std::string name) :  Name(std::move(name)) {
+		}
+		std::string GetName() { return Name; }
 		template<class T,class ... Args>
 
 		T* AddComponent(Args&&... args) {

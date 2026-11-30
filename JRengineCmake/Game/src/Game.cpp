@@ -36,12 +36,12 @@ namespace JRgame {
         /*    gameobjects.push_back(std::move(grassObj));
         }*/
         
-        //keyboard.setAction(JR::Keys::D, "MoveRight");
-        //keyboard.setAction(JR::Keys::S, "MoveDown");
-        //keyboard.setAction(JR::Keys::W, "MoveUp");
-        //keyboard.setAction(JR::Keys::A, "MoveLeft");
-        //keyboard.setAction(JR::Keys::SpaceBar, "JUMP");
-        //playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
+        keyboard.setAction(JR::Keys::D, "MoveRight");
+        keyboard.setAction(JR::Keys::S, "MoveDown");
+        keyboard.setAction(JR::Keys::W, "MoveUp");
+        keyboard.setAction(JR::Keys::A, "MoveLeft");
+        keyboard.setAction(JR::Keys::SpaceBar, "JUMP");
+
     }
 
     bool DemoGame::Start(JR::JREngine& engine) {
@@ -51,7 +51,9 @@ namespace JRgame {
         _Scene = SceneSerializer::FromJson(
            "Resources/Scenes/Example.json",physics,worldid);
         previousTime_ = currentTime_ = 0.0f;
-   
+      JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
+     auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
+        playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
         return true;
     }
 

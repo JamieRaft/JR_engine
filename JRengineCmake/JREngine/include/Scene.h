@@ -18,6 +18,7 @@ namespace JR {
 
         const std::string& Name() const noexcept { return name_; }
         GameObject& CreateObject(std::string name);
+        GameObject& SearchbyNameObject(std::string name);
         const std::vector<std::unique_ptr<GameObject>>& Objects() const noexcept { return objects_; }
         void Start(JR::PhysicsSystem& physicsSystem,
             b2WorldId worldid);

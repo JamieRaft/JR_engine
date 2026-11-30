@@ -1,3 +1,4 @@
+#include "Scene.h"
 #include <Scene.h>
 #include <Components/TransformComp.h>
 #include <Components/TextureComp.h>
@@ -8,10 +9,18 @@ namespace JR {
     }
 
     GameObject& Scene::CreateObject(std::string name) {
-        std::unique_ptr<GameObject> object = std::make_unique<GameObject>( );
+        std::unique_ptr<GameObject> object = std::make_unique<GameObject>(std::move(name));
         GameObject& result = *object;
         objects_.push_back(std::move(object));
         return result;
+    }
+    GameObject& Scene::SearchbyNameObject(std::string name)
+    {
+        for (auto& obj : objects_) {
+            if (obj->GetName() == name) {
+                return *obj;
+            }
+      }
     }
     void Scene::Start(JR::PhysicsSystem& physicsSystem,
         b2WorldId worldid) {
