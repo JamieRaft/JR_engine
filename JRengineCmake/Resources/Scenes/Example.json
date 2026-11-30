@@ -12,22 +12,22 @@
         },
         {
           "type": "Texture",
-          "texture": "assets/Sonic.png",
+          "texture": "Resources/Sonic.png",
           "width": 64,
           "height": 64
-        }
+        },
         {
           "type": "Physics",
-          "b2BodyId": "b2_nullBodyId;",
-          "b2BodyType": "b2_dynamicBody;",
-          "density":"1.0f;",
-          "friction":"0.8f;"
+          "b2BodyId": "b2_nullBodyId",
+          "b2BodyType": "dynamicBody",
+          "density": 1,
+          "friction": 0.8
 
         }
       ]
     },
     {
-      "name": "Second Sprite",
+      "name": "Ground",
       "active": true,
       "components": [
         {
@@ -36,10 +36,18 @@
           "y": 150
         },
         {
-          "type": "Sprite",
-          "texture": "assets/Sonic.png",
+          "type": "Texture",
+          "texture": "Resources/grass_block.png",
           "width": 64,
           "height": 64
+        },
+        {
+          "type": "Physics",
+          "b2BodyId": "b2_nullBodyId",
+          "b2BodyType": "staticBody",
+          "density": 1,
+          "friction": 0.8
+
         }
       ]
     }

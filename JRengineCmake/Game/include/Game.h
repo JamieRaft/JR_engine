@@ -3,7 +3,7 @@
 
 #include <JREngine.h>
 #include "GameObject.h"
-
+#include <Scene.h>
 #include "Keyboard_Input.h"
 #include "PhysicsSystem.h"
 #include "PlayerMovementSystem.h"
@@ -24,7 +24,7 @@ namespace JRgame {
 
     private:
 
-
+        JR::Scene _Scene;
         JR::PhysicsSystem physics;
         std::vector<std::unique_ptr<JR::GameObject>> gameobjects;
         JR::Keyboard_Input keyboard;

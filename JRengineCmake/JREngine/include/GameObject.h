@@ -13,6 +13,7 @@ namespace JR {
 		std::vector<std::unique_ptr<JR::Component>> components;
 	public:
 		template<class T,class ... Args>
+
 		T* AddComponent(Args&&... args) {
 		
 			auto component = std::make_unique<T>(std::forward<Args>(args)...); // Create a unique_ptr for the component

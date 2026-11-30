@@ -3,16 +3,17 @@
 #include "Renderer.h"
 #include <TextureSDL.h>
 #include <string>
+#include "../JREngine.h"
 
 namespace JR {
 
     class TextureComp : public Component {
     private:
-        Texture* comptex = {};
-        std::string texturePath = "";
+   
     public:
 
-
+        Texture* comptex = {};
+        std::string texturePath = "";
     
         TextureComp(const std::string& path)
             : texturePath(path) {

@@ -61,18 +61,26 @@ FetchContent_Declare(
   GIT_REPOSITORY https://github.com/erincatto/box2d
   GIT_TAG        v3.2.0 
 )
-
-
-
-
-# 3. Make Box2D available to your project
 FetchContent_MakeAvailable(box2d)
+FetchContent_Declare(
+    nlohmannJSON    
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.12.0
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(nlohmannJSON)
 
-add_library(JREngine STATIC JREngine/src/JREngine.cpp)
+
+
+
+
+
+
+add_library(JREngine STATIC JREngine/src/JREngine.cpp     JREngine/src/Scene.cpp)
 add_library(PhysicsSystem STATIC JREngine/src/PhysicsSystem.cpp)
 add_library(Inputs STATIC JREngine/src/Keyboard_Input.cpp)
-add_library(Game STATIC Game/src/Game.cpp)
-add_library(Game STATIC Game/src/EntityInitaliser.cpp)
+add_library(Game STATIC Game/src/Game.cpp    Game/src/SceneSerializer.cpp )
+
 add_library(PlayerMovement STATIC Game/src/PlayerMovementsystem.cpp)
 add_library(Renderer STATIC JREngine/src/Renderer.cpp )
 add_library(Texture INTERFACE JREngine/include/Texture.h)
@@ -85,7 +93,7 @@ add_library(GameObject STATIC JREngine/src/GameObject.cpp)
 
 add_executable(GameApp GameApp/src/GameApp.cpp)
 
-target_include_directories(JREngine PUBLIC JREngine/include)
+target_include_directories(JREngine PUBLIC JREngine/include )
 target_include_directories(Renderer PUBLIC JREngine/include)
 target_include_directories(TextureSDL PUBLIC JREngine/include)
 target_include_directories(GameObject PUBLIC JREngine/include)
@@ -100,10 +108,10 @@ target_include_directories(Game PUBLIC Game/include )
 target_include_directories(PlayerMovement PUBLIC Game/include  JREngine/include )
 target_link_libraries(Game PUBLIC JREngine)
 target_link_libraries(Game PUBLIC PlayerMovement)
-target_link_libraries(JREngine PRIVATE SDL3::SDL3 )
+target_link_libraries(JREngine PRIVATE SDL3::SDL3  )
 target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(JREngine PRIVATE box2d)
-target_link_libraries(Game PUBLIC box2d)
+target_link_libraries(Game PUBLIC box2d nlohmann_json::nlohmann_json)
 target_link_libraries(PlayerMovement PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE TransformComp)

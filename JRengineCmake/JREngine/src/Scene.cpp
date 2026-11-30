@@ -1,0 +1,50 @@
+#include <Scene.h>
+#include <Components/TransformComp.h>
+#include <Components/TextureComp.h>
+#include <Components/PhysicsComp.h>
+namespace JR {
+
+    Scene::Scene(std::string name) : name_(std::move(name)) {
+    }
+
+    GameObject& Scene::CreateObject(std::string name) {
+        std::unique_ptr<GameObject> object = std::make_unique<GameObject>( );
+        GameObject& result = *object;
+        objects_.push_back(std::move(object));
+        return result;
+    }
+    void Scene::Start(JR::PhysicsSystem& physicsSystem,
+        b2WorldId worldid) {
+        for (auto& object: objects_) {
+            
+            auto* transform = object->GetComponent<JR::TransformComp>();
+            auto* physics = object->GetComponent<JR::PhysicsComp>();
+            if (transform && physics) {
+                physicsSystem.InitalisePhysicsBody(worldid, *transform, *physics);
+            }
+        }
+       
+    }
+    void Scene::FixedUpdate(JREngine& engine, float dt) {
+        for (auto& Obj : objects_) {
+            if (Obj->GetComponent<JR::TransformComp>() && Obj->GetComponent<JR::PhysicsComp>()) {
+                auto transform = Obj->GetComponent<JR::TransformComp>();
+                auto physics = Obj->GetComponent<JR::PhysicsComp>();
+                b2Vec2 pos = b2Body_GetPosition(physics->bodyid);
+
+                transform->x = pos.x;
+                transform->y = pos.y;
+            }
+
+        }
+    }
+    void Scene::Render(JREngine& engine) {
+        for (auto& Obj : objects_) {
+            auto tex = Obj->GetComponent<JR::TextureComp>();
+            auto transform = Obj->GetComponent<JR::TransformComp>();
+            tex->init(engine);
+            tex->DrawSprite(engine, transform);
+        }
+
+    }
+}
