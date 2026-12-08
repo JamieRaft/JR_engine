@@ -66,7 +66,7 @@ namespace JR {
 	
 	void Keyboard_Input::Update() {
 		const bool* current = SDL_GetKeyboardState(nullptr);
-
+	
 		for (int i = 0; i < SDL_SCANCODE_COUNT; ++i)
 			previousKeystate_[i] = current[i];
 	}

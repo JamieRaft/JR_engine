@@ -90,7 +90,7 @@ add_library(TextureComp INTERFACE JREngine/include/Components/TextureComp.h)
 add_library(PhysicsComp INTERFACE JREngine/include/Components/PhysicsComp.h)
 add_library(TextureSDL STATIC JREngine/src/TextureSDL.cpp)
 add_library(GameObject STATIC JREngine/src/GameObject.cpp)
-
+add_library(Audio STATIC JREngine/src/AudioSystem.cpp)
 add_executable(GameApp GameApp/src/GameApp.cpp)
 
 target_include_directories(JREngine PUBLIC JREngine/include )
@@ -98,6 +98,7 @@ target_include_directories(Renderer PUBLIC JREngine/include)
 target_include_directories(TextureSDL PUBLIC JREngine/include)
 target_include_directories(GameObject PUBLIC JREngine/include)
 target_include_directories(PhysicsSystem PUBLIC JREngine/include)
+target_include_directories(Audio PUBLIC JREngine/include)
 target_include_directories(Inputs PUBLIC JREngine/include)
 
 
@@ -116,9 +117,9 @@ target_link_libraries(PlayerMovement PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE TransformComp)
 target_link_libraries(PhysicsSystem PRIVATE PhysicsComp)
-target_link_libraries(PlayerMovement PRIVATE PhysicsComp)
+target_link_libraries(PlayerMovement PRIVATE PhysicsComp Audio)
 target_link_libraries(Renderer PRIVATE SDL3::SDL3)
-
+target_link_libraries(Audio PUBLIC SDL3::SDL3)
 target_link_libraries(Renderer PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(TextureSDL PRIVATE SDL3::SDL3)
 target_link_libraries(Inputs PRIVATE SDL3::SDL3)
@@ -139,8 +140,8 @@ target_link_libraries(Game PRIVATE GameObject)
 target_link_libraries(Game PRIVATE TransformComp)
 target_link_libraries(Game PRIVATE TextureComp)
 target_link_libraries(Game PRIVATE Inputs)
-target_link_libraries(Game PRIVATE PhysicsSystem)
-
+target_link_libraries(Game PRIVATE PhysicsSystem Audio)
+target_link_libraries(JREngine PUBLIC Audio)
 
 
 if(WIN32)

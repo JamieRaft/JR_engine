@@ -1,6 +1,7 @@
 #pragma once
 #include "Components/PhysicsComp.h"
 #include "Keyboard_Input.h"
+#include <AudioSystem.h>
 
 class PlayerMovementSystem {
 public:
@@ -8,7 +9,7 @@ public:
         : physics_(physics), keyboard_(keyboard) {
     }
 
-    void Update();
+    void Update(JR::AudioSystem* audio);
 
 private:
     JR::PhysicsComp* physics_;

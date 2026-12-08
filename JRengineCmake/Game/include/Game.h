@@ -4,6 +4,7 @@
 #include <JREngine.h>
 #include "GameObject.h"
 #include <Scene.h>
+#include <AudioSystem.h>
 #include "Keyboard_Input.h"
 #include "PhysicsSystem.h"
 #include "PlayerMovementSystem.h"
@@ -26,6 +27,7 @@ namespace JRgame {
 
         JR::Scene _Scene;
         JR::PhysicsSystem physics;
+        JR::AudioSystem audio;
         std::vector<std::unique_ptr<JR::GameObject>> gameobjects;
         JR::Keyboard_Input keyboard;
         b2WorldId worldid;

@@ -51,6 +51,9 @@ namespace JRgame {
         _Scene = SceneSerializer::FromJson(
            "Resources/Scenes/Example.json",physics,worldid);
         previousTime_ = currentTime_ = 0.0f;
+        if (!audio.Init(16)) return -1;
+
+        audio.LoadWav("jump", "Resources/Sounds/SonicJump.wav");
       JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
      auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
         playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
@@ -60,7 +63,7 @@ namespace JRgame {
     void DemoGame::FixedUpdate(JR::JREngine& engine, float seconds) {
      
         physics.Update(worldid, seconds);
-        playerMovement->Update();
+        playerMovement->Update(&audio);
         keyboard.Update();
         previousTime_ = currentTime_;
         currentTime_ += seconds;
