@@ -23,7 +23,7 @@ namespace JR {
             return false;
         }
 
-        // Standardize on 32-bit float, stereo, 48kHz for zero-overhead stream reuse
+      
         m_EngineSpec.format = SDL_AUDIO_F32;
         m_EngineSpec.channels = 2;
         m_EngineSpec.freq = 48000;
@@ -103,9 +103,9 @@ namespace JR {
         SoundClip* clip = it->second.get();
 
         for (SDL_AudioStream* stream : m_StreamPool) {
-            // Find a stream that has finished playing all queued bytes
+
             if (SDL_GetAudioStreamAvailable(stream) == 0) {
-                SDL_ClearAudioStream(stream); // Reset any leftover flushed state
+                SDL_ClearAudioStream(stream); 
                 SDL_SetAudioStreamGain(stream, volume);
                 SDL_SetAudioStreamFrequencyRatio(stream, pitch);
 

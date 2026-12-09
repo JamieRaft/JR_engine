@@ -13,28 +13,10 @@ namespace JRgame {
     DemoGame::DemoGame(std::uint8_t red, std::uint8_t green, std::uint8_t blue) noexcept
         : red_(red), green_(green), blue_(blue) {
 
-  
-       // worldid = b2CreateWorld(&worldDef);
-       //auto obj = std::make_unique<JR::GameObject>();
-       // obj->AddComponent<JR::TransformComp>();
-       // obj->AddComponent<JR::TextureComp>("Resources/Sonic.png");
-       // obj->AddComponent<JR::PhysicsComp>();
-       // auto sonicTransform = obj->GetComponent<JR::TransformComp>();
-       // auto sonicphysics = obj->GetComponent<JR::PhysicsComp>();
-       // gameobjects.push_back(std::move(obj));
-       // int numBlocks = 10; // Number of grass blocks
-       // physics.InitalisePhysicsBody(worldid, *sonicTransform, *sonicphysics);
-       // for (int i = 0; i < numBlocks; ++i) {
-       //     auto grassObj = std::make_unique<JR::GameObject>();
-       //     auto transform = grassObj->AddComponent<JR::TransformComp>();
-       //    auto Physics= grassObj->AddComponent<JR::PhysicsComp>();
-       //    Physics->type = b2_staticBody;
-       //     transform->x += i * transform->scaleX;
-       //     transform->y = 500;
-       //     physics.InitalisePhysicsBody(worldid, *transform, *Physics);
-       //     grassObj->AddComponent<JR::TextureComp>("Resources/grass_block.png");
-        /*    gameobjects.push_back(std::move(grassObj));
-        }*/
+        b2WorldDef worldDef = b2DefaultWorldDef();
+        worldDef.gravity = { 0,100 };
+        worldid = b2CreateWorld(&worldDef);
+   
         
         keyboard.setAction(JR::Keys::D, "MoveRight");
         keyboard.setAction(JR::Keys::S, "MoveDown");
@@ -45,18 +27,17 @@ namespace JRgame {
     }
 
     bool DemoGame::Start(JR::JREngine& engine) {
-        b2WorldDef worldDef = b2DefaultWorldDef();
-        worldDef.gravity = { 0,100 };
-        worldid = b2CreateWorld(&worldDef);
+     
         _Scene = SceneSerializer::FromJson(
            "Resources/Scenes/Example.json",physics,worldid);
         previousTime_ = currentTime_ = 0.0f;
-        if (!audio.Init(16)) return -1;
+    
 
         audio.LoadWav("jump", "Resources/Sounds/SonicJump.wav");
-      JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
-     auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
+        JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
+        auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
         playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
+        if (!audio.Init(16)) { std::cout << "error"; return -1; }
         return true;
     }
 
