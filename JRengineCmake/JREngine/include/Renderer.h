@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include "CameraSystem.h"
 
 class SDL_Window;
 
@@ -31,7 +32,7 @@ namespace JR {
 		void PresentFrame();	//Present the rendered frame to the screen
 		bool GetRenderer();
 		void DrawSpriteImmediate(const Texture& tex, Rect rect); //Draw a sprite immediately to the screen, without sorting or batching
-
+		void SetCamera(JR::CameraSystem* camera) { ActiveCamera = camera; }
 		//// Load a texture from a file and return a pointer to it. 
 		//// If the texture has already been loaded, return the existing texture.
 		//// Note that Texture is an engine abstraction (currently around SDL_Texture)
@@ -42,7 +43,7 @@ namespace JR {
 		// https://en.cppreference.com/cpp/language/pimpl
 		struct Impl;
 		std::unique_ptr<Impl> impl_;
-
+		JR::CameraSystem* ActiveCamera;
 		//In lieu of a resource manager, we will just store the textures in a map for now.
 		std::unordered_map<std::string, std::unique_ptr<Texture>> textures_;
 	};

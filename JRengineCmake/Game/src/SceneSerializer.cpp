@@ -2,6 +2,7 @@
 #include <Components/TransformComp.h>
 #include <Components/TextureComp.h>
 #include <Components/PhysicsComp.h>
+
 #include <nlohmann/json.hpp>
 #include <fstream>
 #include <stdexcept>
@@ -12,11 +13,11 @@ namespace JRgame {
  
 
         JR::Scene SceneSerializer::FromJson( const std::string& filename, JR::PhysicsSystem& physicsSystem,
-            b2WorldId worldid) {
+            b2WorldId worldid, JR::AudioSystem& audio, JR::CameraSystem& camera) {
             std::ifstream file(filename);
             if (!file) throw std::runtime_error("Cannot open file: " + filename);
             const auto data = json::parse(file);
-       
+   
             JR::Scene scene(data.at("name").get<std::string>());
             if (data.contains("tilemap")) {
                 const auto& tm = data["tilemap"];
@@ -104,6 +105,46 @@ namespace JRgame {
           
                 }
             }
+            for (const auto& item : data["audio"]) {
+                std::string name = item["name"];
+                std::string filepath = item["path"];
+                bool sfx = item["sfx"];
+                audio.LoadAudio(name, filepath, sfx);
+            }
+            for (const auto& item : data["Camera"]) {
+               
+                if (item.contains("position")) {
+                    float posX = item["position"][0].get<float>();
+                    float posy = item["position"][1].get<float>();
+                    camera.setCameraPosition(posX, posy);
+                }
+                if (item.contains("ScreenDimensions")) {
+                    float posX = item["ScreenDimensions"][0].get<float>();
+                    float posy = item["ScreenDimensions"][1].get<float>();
+                    camera.SetScreenDimensions(posX, posy);
+                }
+                if (item.contains("LevelDimensions")) {
+                    float posX = item["LevelDimensions"][0].get<float>();
+                    float posy = item["LevelDimensions"][1].get<float>();
+                    camera.SetLevelDimensions(posX, posy);
+                }
+                if (item.contains("type")) {
+                    std::string type = item.value("type","");
+                    if (type == "AutoScroller") {
+                        camera.SetCameraType(JR::CameraType::AutoScroller);
+                    }
+                    else if (type == "PlayerLock") {
+                        camera.SetCameraType(JR::CameraType::PlayerLock);
+                    }
+                }
+                if (item.contains("velocity")) {
+                    float velocity = item.value("velocity", 0.f);
+                    camera.SetScrollVelocity(velocity);
+                }
+            
+             
+            }
+            
             scene.Start( physicsSystem, worldid);
             return scene;
         }

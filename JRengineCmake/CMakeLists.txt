@@ -93,7 +93,7 @@ add_library(JREngine STATIC JREngine/src/JREngine.cpp     JREngine/src/Scene.cpp
 add_library(PhysicsSystem STATIC JREngine/src/PhysicsSystem.cpp)
 add_library(Inputs STATIC JREngine/src/Keyboard_Input.cpp)
 add_library(Game STATIC Game/src/Game.cpp    Game/src/SceneSerializer.cpp )
-
+add_library(Camera STATIC JREngine/src/CameraSystem.cpp)
 add_library(PlayerMovement STATIC Game/src/PlayerMovementsystem.cpp)
 add_library(Renderer STATIC JREngine/src/Renderer.cpp )
 add_library(Texture INTERFACE JREngine/include/Texture.h)
@@ -117,6 +117,7 @@ target_include_directories(GameObject PUBLIC JREngine/include)
 target_include_directories(PhysicsSystem PUBLIC JREngine/include)
 target_include_directories(Audio PUBLIC JREngine/include)
 target_include_directories(Inputs PUBLIC JREngine/include)
+target_include_directories(Camera PUBLIC JREngine/include)
 
 
 
@@ -125,7 +126,7 @@ target_include_directories(Inputs PUBLIC JREngine/include)
 target_include_directories(Game PUBLIC Game/include )
 target_include_directories(PlayerMovement PUBLIC Game/include  JREngine/include )
 target_link_libraries(Game PUBLIC JREngine)
-target_link_libraries(Game PUBLIC PlayerMovement)
+target_link_libraries(Game PUBLIC PlayerMovement Camera)
 target_link_libraries(JREngine PRIVATE SDL3::SDL3  )
 target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(JREngine PRIVATE box2d)
@@ -140,7 +141,7 @@ target_link_libraries(Audio PUBLIC SDL3::SDL3 SDL3_mixer::SDL3_mixer)
 target_link_libraries(Renderer PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(TextureSDL PRIVATE SDL3::SDL3)
 target_link_libraries(Inputs PRIVATE SDL3::SDL3)
-
+target_link_libraries(Camera PRIVATE SDL3::SDL3)
 target_link_libraries(GameApp PUBLIC JREngine)
 
 target_link_libraries(GameApp PRIVATE Game)

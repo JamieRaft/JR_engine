@@ -16,7 +16,7 @@ namespace JRgame {
         b2WorldDef worldDef = b2DefaultWorldDef();
         worldDef.gravity = { 0,100 };
         worldid = b2CreateWorld(&worldDef);
-   
+        audio.Init();
         
         keyboard.setAction(JR::Keys::D, "MoveRight");
         keyboard.setAction(JR::Keys::S, "MoveDown");
@@ -27,31 +27,42 @@ namespace JRgame {
     }
 
     bool DemoGame::Start(JR::JREngine& engine) {
-     
+        
         _Scene = SceneSerializer::FromJson(
-           "Resources/Scenes/Example.json",physics,worldid);
+           "Resources/Scenes/Example.json",physics,worldid,audio,camera);
         previousTime_ = currentTime_ = 0.0f;
     
 
-        audio.LoadAudio("jump", "Resources/Sounds/SonicJump.wav",true);
-        audio.LoadAudio("background", "Resources/Sounds/Sonic_Background.mp3", false);
+     
       JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
      auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
         playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
         audio.PlayBackgroundMusic("background", 0.5f);
+        engine.GetRenderer()->SetCamera(&camera);
         return true;
     }
 
     void DemoGame::FixedUpdate(JR::JREngine& engine, float seconds) {
-     
-        physics.Update(worldid, seconds);
-        playerMovement->Update(&audio);
+        JR::GameObject& player = _Scene.SearchbyNameObject("Player");
+        if (auto* transform = player.GetComponent<JR::TransformComp>()) {
+            // Offset by half sprite size (e.g., 32.0f) if transform->x/y is top-left
+            SDL_FPoint playerCenter = { transform->x + 32.0f, transform->y + 32.0f };
+            camera.Update(seconds, playerCenter);
+        }
+        playerMovement->Update(&audio, &camera);
+
         keyboard.Update();
+        physics.Update(worldid, seconds);
+        _Scene.FixedUpdate(engine, seconds);
         previousTime_ = currentTime_;
         currentTime_ += seconds;
 
    
-        _Scene.FixedUpdate(engine, seconds);
+   
+       
+        
+       
+
     
 
     }

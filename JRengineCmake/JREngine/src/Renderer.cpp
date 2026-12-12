@@ -95,6 +95,12 @@ namespace JR {
 		dst.y = rect.y;
 		dst.w = rect.width;
 		dst.h = rect.height;
+		if (ActiveCamera) {
+			SDL_FPoint camPos = ActiveCamera->GetPosition();
+			dst.x -= std::round(camPos.x);
+			dst.y -= std::round(camPos.y);
+		}
+	
 		
 		SDL_RenderTexture(impl_->renderers.get(),sdlTex->NativeTexture(), nullptr, &dst);
 

@@ -8,6 +8,7 @@
 #include "Keyboard_Input.h"
 #include "PhysicsSystem.h"
 #include "PlayerMovementSystem.h"
+#include "CameraSystem.h"
 #include <cstdint>
 #include <vector>
 
@@ -28,6 +29,7 @@ namespace JRgame {
         JR::Scene _Scene;
         JR::PhysicsSystem physics;
         JR::AudioSystem audio;
+        JR::CameraSystem camera;
         std::vector<std::unique_ptr<JR::GameObject>> gameobjects;
         JR::Keyboard_Input keyboard;
         b2WorldId worldid;

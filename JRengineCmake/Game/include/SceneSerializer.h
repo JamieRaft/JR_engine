@@ -3,13 +3,14 @@
 #include <PhysicsSystem.h>
 #include <filesystem>
 #include <string>
-
+#include "AudioSystem.h"
+#include "CameraSystem.h"
 namespace JRgame {
     // The JSON format belongs to the game. The engine scene does not depend on JSON.
     class SceneSerializer final {
     public:
         static JR::Scene FromJson(const std::string& text, JR::PhysicsSystem& physicsSystem,
-            b2WorldId worldid);
+            b2WorldId worldid,JR::AudioSystem& audio,JR::CameraSystem &camera);
  /*       static std::string ToJson(const JR::Scene& scene);
         static void Save(const JR::Scene& scene, const std::filesystem::path& path);*/
     };

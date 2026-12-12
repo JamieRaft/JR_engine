@@ -66,10 +66,35 @@
       ]
     }
 
-    
-      
-     
-      
-    
+
+
+
+
+
+  ],
+  "audio": [
+    {
+      "name": "jump",
+      "path": "Resources/Sounds/SonicJump.wav",
+      "sfx": true
+
+    },
+    {
+      "name": "background",
+      "path": "Resources/Sounds/Sonic_Background.mp3",
+      "sfx": false
+
+    }
+
+
+  ],
+  "Camera": [
+    {
+      "position": [ 0, 0 ],
+      "ScreenDimensions": [ 1000, 780 ],
+      "LevelDimensions": [ 2560, 720 ],
+      "type": "AutoScroller",
+      "velocity":  5
+    }
   ]
 }
