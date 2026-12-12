@@ -19,7 +19,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio) {
  
         force.y = -moveForce_;
         b2Vec2 impulse = { 0.0f, -jumpImpulse_ }; // Negative Y for upward jump
-        audio->PlaySound("jump",1.0f,1.0f);
+        audio->PlaySoundEffect("jump");
         b2Body_ApplyLinearImpulseToCenter(physics_->bodyid, impulse, true);
 
         moving = true;

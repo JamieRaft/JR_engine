@@ -52,7 +52,20 @@ FetchContent_Declare(SDL3_image
     GIT_SUBMODULES ""
 )
 FetchContent_MakeAvailable(SDL3_image)
+set(SDLMIXER_VENDORED ON CACHE BOOL "Use vendored third-party libraries" FORCE)
+set(SDLMIXER_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SDLMIXER_TESTS OFF CACHE BOOL "" FORCE)
 
+
+
+
+FetchContent_Declare(
+    SDL3_mixer
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL_mixer
+    GIT_TAG        release-3.2.6 
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(SDL3_mixer)
 
 set(BOX2D_BUILD_UNIT_TESTS OFF CACHE INTERNAL "")
 set(BOX2D_BUILD_DOCS OFF CACHE INTERNAL "")
@@ -91,6 +104,10 @@ add_library(PhysicsComp INTERFACE JREngine/include/Components/PhysicsComp.h)
 add_library(TextureSDL STATIC JREngine/src/TextureSDL.cpp)
 add_library(GameObject STATIC JREngine/src/GameObject.cpp)
 add_library(Audio STATIC JREngine/src/AudioSystem.cpp)
+
+
+
+
 add_executable(GameApp GameApp/src/GameApp.cpp)
 
 target_include_directories(JREngine PUBLIC JREngine/include )
@@ -119,7 +136,7 @@ target_link_libraries(PhysicsSystem PRIVATE TransformComp)
 target_link_libraries(PhysicsSystem PRIVATE PhysicsComp)
 target_link_libraries(PlayerMovement PRIVATE PhysicsComp Audio)
 target_link_libraries(Renderer PRIVATE SDL3::SDL3)
-target_link_libraries(Audio PUBLIC SDL3::SDL3)
+target_link_libraries(Audio PUBLIC SDL3::SDL3 SDL3_mixer::SDL3_mixer)
 target_link_libraries(Renderer PRIVATE SDL3_image::SDL3_image)
 target_link_libraries(TextureSDL PRIVATE SDL3::SDL3)
 target_link_libraries(Inputs PRIVATE SDL3::SDL3)
@@ -148,7 +165,7 @@ if(WIN32)
 	add_custom_target(StageRuntime
 		COMMAND ${CMAKE_COMMAND} -E copy_if_different
 			$<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:GameApp>
-            $<TARGET_FILE:SDL3_image::SDL3_image> $<TARGET_FILE_DIR:GameApp>  
+            $<TARGET_FILE:SDL3_image::SDL3_image>   $<TARGET_FILE:SDL3_mixer::SDL3_mixer> $<TARGET_FILE_DIR:GameApp>  
 			   $<TARGET_FILE:box2d> $<TARGET_FILE_DIR:GameApp>  
 		VERBATIM)
 	 

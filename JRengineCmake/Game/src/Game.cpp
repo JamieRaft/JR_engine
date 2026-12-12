@@ -53,10 +53,12 @@ namespace JRgame {
         previousTime_ = currentTime_ = 0.0f;
         if (!audio.Init(16)) return -1;
 
-        audio.LoadWav("jump", "Resources/Sounds/SonicJump.wav");
+        audio.LoadAudio("jump", "Resources/Sounds/SonicJump.wav",true);
+        audio.LoadAudio("background", "Resources/Sounds/Sonic_Background.mp3", false);
       JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
      auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
         playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
+        audio.PlayBackgroundMusic("background", 0.5f);
         return true;
     }
 

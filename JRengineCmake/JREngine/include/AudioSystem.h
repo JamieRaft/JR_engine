@@ -1,21 +1,12 @@
 #pragma once
 #include <SDL3/SDL.h>
+#include <SDL3_mixer/SDL_mixer.h>
 #include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
 namespace JR {
-    struct SoundClip {
-        Uint8* buffer = nullptr;
-        Uint32 length = 0;
 
-        SoundClip() = default;
-        ~SoundClip();
-
-        // Prevent double-freeing the SDL_malloc'd buffer
-        SoundClip(const SoundClip&) = delete;
-        SoundClip& operator=(const SoundClip&) = delete;
-    };
     class AudioSystem {
     public:
         AudioSystem() = default;
@@ -24,18 +15,17 @@ namespace JR {
         bool Init(int poolSize = 16);
         void Shutdown();
 
-        bool LoadWav(const std::string& name, const std::string& filepath);
-        void UnloadSound(const std::string& name);
+        bool LoadAudio(const std::string& name, const std::string& filepath, bool Sfx);
+       
 
-        void PlaySound(const std::string& name, float volume = 1.0f, float pitch = 1.0f);
-        void StopAll();
-        void SetMasterVolume(float volume);
+        void PlaySoundEffect(const std::string& name);
+        void PlayBackgroundMusic(const std::string& name, float volume);
+
 
     private:
-        SDL_AudioDeviceID m_DeviceId = 0;
-        SDL_AudioSpec m_EngineSpec{};
-        std::unordered_map<std::string, std::unique_ptr<SoundClip>> m_Clips;
-        std::vector<SDL_AudioStream*> m_StreamPool;
+        MIX_Mixer* musicmixer;
+        MIX_Track* musictrack;
+        std::unordered_map<std::string, MIX_Audio*> audiomap;
     };
 }
 
