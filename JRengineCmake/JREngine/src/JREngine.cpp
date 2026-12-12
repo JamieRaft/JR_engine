@@ -45,6 +45,7 @@ namespace JR {
                 if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
                      quit = true;
                 }
+
             }
         }
     };
@@ -63,7 +64,7 @@ namespace JR {
             return false;
         }
         impl_->sdlInitialised = true;
-        impl_->window.reset(SDL_CreateWindow(title, width, height, 0));
+        impl_->window.reset(SDL_CreateWindow(title, width, height, SDL_WINDOW_RESIZABLE));
 
         if (!impl_->window) {
             std::fprintf(stderr, "SDL_CreateWindow: %s\n", SDL_GetError());

@@ -13,6 +13,7 @@ namespace JR {
 	private:
 		static constexpr float FixedTime = 1.f / 60.f;
 		float accumulator = 0;
+		
 
 	};
 
