@@ -26,8 +26,8 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
             }
         }
         if (grounded == true) {
-            force.y = -moveForce_;
-            b2Vec2 impulse = { 0.0f, -jumpImpulse_ }; // Negative Y for upward jump
+          
+            b2Vec2 impulse = { 0.0f, -jumpImpulse_ }; 
             audio->PlaySoundEffect("jump", resources);
             b2Body_ApplyLinearImpulseToCenter(physics_->bodyid, impulse, true);
 
