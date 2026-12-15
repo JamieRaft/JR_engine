@@ -12,6 +12,9 @@ namespace JR {
             b2BodyType type = b2_dynamicBody;
             float density = 1.0f;
             float friction = 0.8f;
+            bool sensorevents = false;
+            bool collisionevents = false;
+            bool isSensor = false;
 
          
     };

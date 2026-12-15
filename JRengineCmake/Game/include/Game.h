@@ -24,6 +24,7 @@ namespace JRgame {
         void FixedUpdate(JR::JREngine& engine, float seconds) override;
         void Render(JR::JREngine& engine) override;
         void Stop(JR::JREngine& engine) override;
+        void ReloadScene();
 
     private:
         std::unique_ptr<JR::ResourceManager> resources;
@@ -41,6 +42,7 @@ namespace JRgame {
         float previousTime_ = 0.0f;
         float currentTime_ = 0.0f;
         bool moving = false;
+        bool saved = false;
        
      
     };

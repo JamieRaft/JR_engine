@@ -1,8 +1,9 @@
 #include "Scene.h"
-#include <Scene.h>
+
 #include <Components/TransformComp.h>
 #include <Components/TextureComp.h>
 #include <Components/PhysicsComp.h>
+#include <Components/CollisionComponent.h>
 namespace JR {
 
     Scene::Scene(std::string name) : name_(std::move(name)) {
@@ -31,7 +32,7 @@ namespace JR {
             auto* transform = object->GetComponent<JR::TransformComp>();
             auto* physics = object->GetComponent<JR::PhysicsComp>();
             if (transform && physics) {
-                physicsSystem.InitalisePhysicsBody(worldid, *transform, *physics);
+                physicsSystem.InitalisePhysicsBody(worldid, *transform, *physics,object.get());
             }
         }
        

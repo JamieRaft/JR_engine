@@ -2,10 +2,11 @@
 #include <Components/TransformComp.h>
 #include <Components/TextureComp.h>
 #include <Components/PhysicsComp.h>
-
+#include <Components/CollisionComponent.h>
 #include <nlohmann/json.hpp>
 #include <fstream>
 #include <stdexcept>
+#include <filesystem>
 
 namespace JRgame {
         using json = nlohmann::json;
@@ -50,10 +51,28 @@ namespace JRgame {
                                 auto* texture = tileObj.AddComponent<JR::TextureComp>(texturepath);
                                 texture->texturePath = texturepath;
                             }
+                            else if (type == "Collision") {
+                                auto* collision = tileObj.AddComponent<JR::CollisonComp>();
+                                std::string coltype = comp.value("CollisionType", "");
+                                if (coltype == "Player") {
+                                    collision->m_myType = JR::EntType::Player;
+                                }
+                                else  if (coltype == "Floor") {
+                                    collision->m_myType = JR::EntType::Floor;
+                                }
+                                
+                                else  if (coltype == "CheckPoint") {
+                                    collision->m_myType = JR::EntType::Checkpoint;
+                                }
+
+
+                            }
                             else if (type == "Physics") {
                                 auto* physics = tileObj.AddComponent<JR::PhysicsComp>();
                                 physics->density = comp.value("density", 0.0f);
-
+                                physics->collisionevents = comp["collisionevents"];
+                                physics->sensorevents = comp["sensorevents"];
+                                physics->isSensor = comp["issensor"];
                                 std::string bodyTypeStr = comp.value("b2BodyType", "");
                                 if (bodyTypeStr == "staticBody") {
                                     physics->type = b2_staticBody;
@@ -85,21 +104,40 @@ namespace JRgame {
                         texture->texturePath = texturepath;
                         
                     }
+                    else if (type == "Collision") {
+                        auto* collision = object.AddComponent<JR::CollisonComp>();
+                        std::string coltype = comp.value("CollisionType","");
+                        if (coltype == "Player") {
+                            collision->m_myType = JR::EntType::Player;
+                        }
+                        else  if (coltype == "Floor") {
+                            collision->m_myType = JR::EntType::Floor;
+                        }
+                        else  if (coltype == "CheckPoint") {
+                            collision->m_myType = JR::EntType::Checkpoint;
+                        }
+
+                        
+                    }
                     else if (type == "Physics") {
                         auto* physics = object.AddComponent<JR::PhysicsComp>();
 
                         std::string bodyId = comp.value("b2BodyId", "");
                         physics->density = comp.value("density", 0.0f);
-               
-                    std::string bodyTypeStr = comp.value("b2BodyType", "");
-                    if (bodyTypeStr == "staticBody") {
+                        physics->collisionevents = comp["collisionevents"];
+                        physics->sensorevents = comp["sensorevents"];
+                        physics->isSensor = comp["issensor"];
+                        std::string bodyTypeStr = comp.value("b2BodyType", "");
+                     if (bodyTypeStr == "staticBody") {
                         physics->type = b2_staticBody;
-                    } else if (bodyTypeStr == "dynamicBody") {
+                        } 
+                     else if (bodyTypeStr == "dynamicBody") {
                         physics->type = b2_dynamicBody;
            
-                    } else {
+                        } 
+                     else {
                         throw std::runtime_error("Invalid b2BodyType value: " + bodyTypeStr);
-                    }
+                        }
                     
                     }
           
@@ -148,43 +186,77 @@ namespace JRgame {
             scene.Start( physicsSystem, worldid,resources);
             return scene;
         }
+    
+
+    std::string SceneSerializer::ToJson(const JR::Scene& scene, JR::CameraSystem& camera) {
+        json data = {
+      {"name", scene.Name()},
+      {"objects", json::array()},
+      {"audio", json::array()},
+        {"Camera", json::array({
+                {
+                    {"position", { camera.GetPosition().x, camera.GetPosition().y}}
+                }
+            })}
+        };
+
+        for (const auto& object : scene.Objects()) {
+            json item = {
+                {"name", object->GetName()},
+                {"components", json::array()}
+            };
+
+ 
+                if (const auto* transform = object->GetComponent<JR::TransformComp>()) {
+                    item["components"].push_back({
+                        {"type", "Transform"},
+                        {"x", transform->x},
+                        {"y", transform->y}
+                        });
+                }
+                if (const auto* texture = object->GetComponent<JR::TextureComp>()) {
+                    item["components"].push_back({
+                        {"type", "Texture"},
+                        {"texture", texture->texturePath}
+                        });
+                }
+                 if (const auto* collision = object->GetComponent<JR::CollisonComp>()) {
+                    std::string colType = "";
+                    if (collision->m_myType == JR::EntType::Player) colType = "Player";
+                    else if (collision->m_myType == JR::EntType::Floor) colType = "Floor";
+                    else if (collision->m_myType == JR::EntType::Checkpoint) colType = "CheckPoint";
+
+                    item["components"].push_back({
+                        {"type", "Collision"},
+                        {"CollisionType", colType}
+                        });
+                }
+                if (const auto* physics = object->GetComponent<JR::PhysicsComp>()) {
+                    std::string bodyTypeStr = (physics->type == b2_dynamicBody) ? "dynamicBody" : "staticBody";
+
+                    item["components"].push_back({
+                        {"type", "Physics"},
+                        {"density", physics->density},
+                        {"collisionevents", physics->collisionevents},
+                        {"sensorevents", physics->sensorevents},
+                        {"issensor", physics->isSensor},
+                        {"b2BodyType", bodyTypeStr}
+                        });
+                }
+            
+            data["objects"].push_back(std::move(item));
+        }
+        return data.dump(2);
     }
 
-//    std::string SceneSerializer::ToJson(const JR::Scene& scene) {
-//        json data = { {"name", scene.Name()}, {"objects", json::array()} };
-//        for (const auto& object : scene.Objects()) {
-//            json item = {
-//                {"name", object->Name()},
-//                {"components", json::array()}
-//            };
-//            for (const auto& component : object->Components()) {
-//                if (const auto* transform = dynamic_cast<const JR::TransformComp*>(component.get())) {
-//                    item["components"].push_back({ {"type", "Transform"},
-//                        {"x", transform->position.x}, {"y", transform->position.y} });
-//                }
-//                else if (const auto* sprite = dynamic_cast<const JR::TextureComp *>(component.get())) {
-//                    item["components"].push_back({
-//                            {"type", "Sprite"},
-//                            {"texture", sprite->texturePath},
-//                            {"width", sprite->size.x},
-//                            {"height", sprite->size.y}
-//                        });
-//                }
-//                else {
-//                    throw std::runtime_error("Scene contains an unsupported component");
-//                }
-//            }
-//            data["objects"].push_back(std::move(item));
-//        }
-//        return data.dump(2); //The 2 here just specifies the indentation level the JSON output.
-//    }
-//
-//    void SceneSerializer::Save(const JR::Scene& scene, const std::filesystem::path& path) {
-//        std::ofstream file(path);
-//        if (!file)
-//            throw std::runtime_error("Cannot open scene for writing: " + path.string());
-//        file << ToJson(scene) << '\n';
-//        if (!file)
-//            throw std::runtime_error("Cannot write scene: " + path.string());
-//    }
-//}
+    void SceneSerializer::Save(const JR::Scene& scene, const std::string& path, JR::CameraSystem& camera) {
+        std::ofstream file(path);
+     
+        if (!file)
+            throw std::runtime_error("Cannot open scene for writing: " + path);
+        file << ToJson(scene,camera) << '\n';
+        if (!file)
+            throw std::runtime_error("Cannot write scene: " + path);
+    }
+}
+

@@ -19,11 +19,47 @@
             "b2BodyId": "b2_nullBodyId",
             "b2BodyType": "staticBody",
             "density": 1,
-            "friction": 0.8
+            "friction": 0.8,
+            "collisionevents": true,
+            "sensorevents": false,
+              "issensor": false
 
+
+          },
+          {
+            "type": "Collision",
+            "CollisionType": "Floor"
+          }
+        ]
+      },
+      "2": {
+        "components": [
+
+          {
+            "type": "Texture",
+            "texture": "Resources/checkpoint.png",
+            "width": 64,
+            "height": 64
+          },
+          {
+            "type": "Physics",
+            "b2BodyId": "b2_nullBodyId",
+            "b2BodyType": "staticBody",
+            "density": 1,
+            "friction": 0.8,
+            "collisionevents": false,
+            "sensorevents": true,
+            "issensor": true
+
+
+          },
+          {
+            "type": "Collision",
+            "CollisionType": "CheckPoint"
           }
         ]
       }
+
     },
 
 
@@ -34,8 +70,8 @@
       [ 1, 1, 1, 1, 0, 0, 1, 1, 1, 1 ],
       [],
       [],
-      [],
-       [ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+       [0,0,0,0,0,0,0,0,0,0,0,0,0,2,0],
+       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
       ]
     ]
   },
@@ -56,11 +92,18 @@
           "height": 64
         },
         {
+          "type": "Collision",
+          "CollisionType": "Player"
+        },
+        {
           "type": "Physics",
           "b2BodyId": "b2_nullBodyId",
           "b2BodyType": "dynamicBody",
           "density": 1,
-          "friction": 0.8
+          "friction": 0.8,
+          "collisionevents": true,
+          "sensorevents": true,
+          "issensor": false
 
         }
       ]
@@ -94,7 +137,7 @@
       "ScreenDimensions": [ 1000, 780 ],
       "LevelDimensions": [ 2560, 720 ],
       "type": "AutoScroller",
-      "velocity":  5
+      "velocity":  10
     }
   ]
 }

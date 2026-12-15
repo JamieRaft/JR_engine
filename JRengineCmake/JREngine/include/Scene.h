@@ -28,7 +28,7 @@ namespace JR {
 
     private:
         std::string name_;
-        std::uint64_t nextId_ = 1; // IDs are unique within this scene, including after loading.
+        std::uint64_t nextId_ = 1;
         std::vector<std::unique_ptr<GameObject>> objects_;
     };
 }

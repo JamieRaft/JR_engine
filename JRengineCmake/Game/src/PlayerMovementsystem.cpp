@@ -2,11 +2,13 @@
 
 #include <iostream>
 #include <box2d/box2d.h>
+#include "Components/CollisionComponent.h"
 
-void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camera,JR::ResourceManager& resources) {
+void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camera,JR::ResourceManager& resources, JR::GameObject* gameobject) {
     bool moving = false;
+    bool grounded = false;
     b2Vec2 force = { 0.0f, 0.0f };
-    
+  
     if (keyboard_->checkAction("MoveRight", JR::Hold)) {
         force.x = moveForce_;
         moving = true;
@@ -16,14 +18,24 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
         moving = true;
     } 
     if (keyboard_->checkAction("JUMP", JR::Press)) {
- 
-        force.y = -moveForce_;
-        b2Vec2 impulse = { 0.0f, -jumpImpulse_ }; // Negative Y for upward jump
-        audio->PlaySoundEffect("jump",resources);
-        b2Body_ApplyLinearImpulseToCenter(physics_->bodyid, impulse, true);
+        auto collisions = gameobject->GetComponent<JR::CollisonComp>();
+        for (auto objects : collisions->m_entities_touching_this_frame) {
+            if (objects.second == JR::EntType::Floor) {
+                grounded = true;
+                break;
+            }
+        }
+        if (grounded == true) {
+            force.y = -moveForce_;
+            b2Vec2 impulse = { 0.0f, -jumpImpulse_ }; // Negative Y for upward jump
+            audio->PlaySoundEffect("jump", resources);
+            b2Body_ApplyLinearImpulseToCenter(physics_->bodyid, impulse, true);
 
-        moving = true;
+            moving = true;
+        }
+   
     }
+
 
     if (moving && force.x != 0.0f) {
         b2Body_ApplyForceToCenter(physics_->bodyid, force, true);
@@ -32,11 +44,10 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
         b2Vec2 zeroVel = { 0.0f, b2Body_GetLinearVelocity(physics_->bodyid).y };
         b2Body_SetLinearVelocity(physics_->bodyid, zeroVel);
     }
-    if (camera->GetCameraType() == JR::CameraType::AutoScroller) {
+  
         SDL_FPoint camPos = camera->GetPosition();
         SDL_FPoint viewSize = camera->GetViewportDimensions();
-
-        // Adjust if your Box2D world uses a pixel-to-meter scale (e.g., divide by 32.0f)
+ 
         const float PlayerWidth = 64.0f;
         float minX = camPos.x;
         float maxX = camPos.x + viewSize.x - PlayerWidth;
@@ -48,10 +59,8 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
             pos.x = std::max(minX, std::min(pos.x, maxX));
             b2Body_SetTransform(physics_->bodyid, pos, rot);
 
-            // Prevent horizontal velocity from pushing into the edge
-            b2Vec2 vel = b2Body_GetLinearVelocity(physics_->bodyid);
-            b2Body_SetLinearVelocity(physics_->bodyid, { 0.0f, vel.y });
+         
         }
       
-    }
+    
 }

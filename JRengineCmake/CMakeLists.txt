@@ -11,7 +11,7 @@ project ("JRengineCmake")
 
 include(FetchContent)
 
-set(SDLSHARED ON CACHE BOOL "Build shared SDL3" FORCE)
+set(SDL_SHARED ON CACHE BOOL "Build shared SDL3" FORCE)
 
 set(SDL_STATIC OFF CACHE BOOL "Do not build static SDL3" FORCE)
 
@@ -104,6 +104,7 @@ add_library(PhysicsComp INTERFACE JREngine/include/Components/PhysicsComp.h)
 add_library(TextureSDL STATIC JREngine/src/TextureSDL.cpp)
 add_library(GameObject STATIC JREngine/src/GameObject.cpp)
 add_library(Audio STATIC JREngine/src/AudioSystem.cpp)
+add_library(Collision INTERFACE JREngine/include/Components/CollisionComponent.h)
 
 add_library(Resources STATIC JREngine/src/ResourceManager.cpp)
 
@@ -118,7 +119,7 @@ target_include_directories(PhysicsSystem PUBLIC JREngine/include)
 target_include_directories(Audio PUBLIC JREngine/include)
 target_include_directories(Inputs PUBLIC JREngine/include)
 target_include_directories(Camera PUBLIC JREngine/include)
-
+target_include_directories(Components INTERFACE JREngine/include JREngine/include/Components)
 target_include_directories(Resources PUBLIC JREngine/include)
 
 
@@ -134,7 +135,7 @@ target_link_libraries(Game PUBLIC box2d nlohmann_json::nlohmann_json)
 target_link_libraries(PlayerMovement PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE box2d)
 target_link_libraries(PhysicsSystem PRIVATE TransformComp)
-target_link_libraries(PhysicsSystem PRIVATE PhysicsComp)
+target_link_libraries(PhysicsSystem PRIVATE PhysicsComp  GameObject Collision)
 target_link_libraries(PlayerMovement PRIVATE PhysicsComp Audio)
 target_link_libraries(Renderer PRIVATE SDL3::SDL3)
 target_link_libraries(Audio PUBLIC SDL3::SDL3 SDL3_mixer::SDL3_mixer)
@@ -146,9 +147,12 @@ target_link_libraries(Camera PRIVATE SDL3::SDL3)
 target_link_libraries(GameApp PUBLIC JREngine)
 
 target_link_libraries(GameApp PRIVATE Game)
-target_link_libraries(GameObject PRIVATE Components)
+target_include_directories(Components INTERFACE JREngine/include)
+target_link_libraries(GameObject PUBLIC Components Collision)
 target_link_libraries(TransformComp INTERFACE Components)
 
+target_include_directories(Collision INTERFACE JREngine/include)
+target_link_libraries(Collision INTERFACE Components)
 target_link_libraries(JREngine PUBLIC Renderer)
 target_link_libraries(Renderer PUBLIC TextureSDL)
 
@@ -161,6 +165,7 @@ target_link_libraries(Game PRIVATE TextureComp)
 target_link_libraries(Game PRIVATE Inputs Resources)
 target_link_libraries(Game PRIVATE PhysicsSystem Audio)
 target_link_libraries(JREngine PUBLIC Audio)
+
 
 
 if(WIN32)
