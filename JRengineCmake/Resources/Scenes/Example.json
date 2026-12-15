@@ -100,7 +100,7 @@
           "b2BodyId": "b2_nullBodyId",
           "b2BodyType": "dynamicBody",
           "density": 1,
-          "friction": 0.8,
+          "friction": 0,
           "collisionevents": true,
           "sensorevents": true,
           "issensor": false
