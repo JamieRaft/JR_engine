@@ -13,7 +13,7 @@ namespace JRgame {
  
 
         JR::Scene SceneSerializer::FromJson( const std::string& filename, JR::PhysicsSystem& physicsSystem,
-            b2WorldId worldid, JR::AudioSystem& audio, JR::CameraSystem& camera) {
+            b2WorldId worldid, JR::AudioSystem& audio, JR::CameraSystem& camera,JR::ResourceManager& resources) {
             std::ifstream file(filename);
             if (!file) throw std::runtime_error("Cannot open file: " + filename);
             const auto data = json::parse(file);
@@ -109,7 +109,7 @@ namespace JRgame {
                 std::string name = item["name"];
                 std::string filepath = item["path"];
                 bool sfx = item["sfx"];
-                audio.LoadAudio(name, filepath, sfx);
+                resources.LoadAudio(name, filepath, sfx);
             }
             for (const auto& item : data["Camera"]) {
                
@@ -145,7 +145,7 @@ namespace JRgame {
              
             }
             
-            scene.Start( physicsSystem, worldid);
+            scene.Start( physicsSystem, worldid,resources);
             return scene;
         }
     }

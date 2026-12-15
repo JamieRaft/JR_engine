@@ -36,7 +36,7 @@ namespace JR {
 		//// Load a texture from a file and return a pointer to it. 
 		//// If the texture has already been loaded, return the existing texture.
 		//// Note that Texture is an engine abstraction (currently around SDL_Texture)
-		Texture* LoadTexture(const std::string& path); 
+		std::unique_ptr<Texture>LoadTexture(const std::string& path);
 	private:
 		// The specifics of our engine implementation are hidden in Impl. 
 		// This is useful for managing dependencies, which we don't want to expose in our header files.

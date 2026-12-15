@@ -1,13 +1,19 @@
 #include "AudioSystem.h"
 #include "AudioSystem.h"
 
+
 #include <iostream>
 namespace JR {
 
 
     AudioSystem::~AudioSystem()
     {
-        Shutdown();
+       
+    }
+
+    MIX_Mixer* AudioSystem::GetMixer()
+    {
+        return musicmixer;
     }
 
     bool AudioSystem::Init(int poolSize)
@@ -32,42 +38,28 @@ namespace JR {
         musictrack = MIX_CreateTrack(musicmixer);
         return musictrack != nullptr;
     }
-    void AudioSystem::Shutdown()
-    {
-     
-    }
-    bool AudioSystem::LoadAudio(const std::string& name, const std::string& filepath,bool sfx) {
-        MIX_Audio* audio = MIX_LoadAudio(musicmixer, filepath.c_str(), sfx);
-        if (!audio) {
-            if (!audio) {
-                std::cout << "Failed to load " << filepath << ": " << SDL_GetError() << "\n";
-                return false;
-            }
-        }
-        audiomap[name] = audio;
-        return true;
-    }
-  
+
+   
 
 
-    void AudioSystem::PlaySoundEffect(const std::string& name) {
-        auto sound = audiomap.find(name);
-        if (sound != audiomap.end()) {
+    void AudioSystem::PlaySoundEffect(const std::string& name,JR::ResourceManager& resources) {
+        auto sound = resources.GetAudio(name);
+        if (sound) {
          
-            MIX_PlayAudio(musicmixer, sound->second);
+            MIX_PlayAudio(musicmixer, sound);
             return;
         }
 
     }
 
-    void AudioSystem::PlayBackgroundMusic(const std::string& name, float volume)
+    void AudioSystem::PlayBackgroundMusic(const std::string& name, float volume, JR::ResourceManager& resources)
     {
-        auto sound = audiomap.find(name);
-        if (sound == audiomap.end()) {
+        auto sound = resources.GetAudio(name);
+        if (!sound) {
             std::cout << "Cannot find the music\n";
             return;
         }
-        MIX_SetTrackAudio(musictrack, sound->second);
+        MIX_SetTrackAudio(musictrack, sound);
         MIX_SetTrackGain(musictrack, volume);
 
         SDL_PropertiesID props = SDL_CreateProperties();

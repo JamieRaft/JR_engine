@@ -66,15 +66,9 @@ namespace JR {
 		return maybe ;
 	}
 
-	Texture* Renderer::LoadTexture(const std::string& path)
+	std::unique_ptr<Texture> Renderer::LoadTexture(const std::string& path)
 	{
 	
-		auto i = textures_.find(path);
-		if (i != textures_.end()) {
-			return i->second.get();
-		}
-
-		
 		SDL_Texture* sdlTexture = IMG_LoadTexture(impl_->renderers.get(), path.c_str());
 		if (!sdlTexture) {
 			
@@ -83,9 +77,7 @@ namespace JR {
 		auto tex = std::make_unique<JR::TextureSDL>(sdlTexture);
 	
 
-		Texture* texptr = tex.get();
-		textures_[path] = std::move(tex);
-		return texptr;
+		return tex;
 	}
 
 	void Renderer::DrawSpriteImmediate(const Texture& tex, Rect rect) {

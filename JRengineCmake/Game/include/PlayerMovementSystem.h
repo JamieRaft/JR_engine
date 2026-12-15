@@ -10,7 +10,7 @@ public:
         : physics_(physics), keyboard_(keyboard) {
     }
 
-    void Update(JR::AudioSystem* audio,JR::CameraSystem* camera);
+    void Update(JR::AudioSystem* audio,JR::CameraSystem* camera,JR::ResourceManager& resources);
 
 private:
     JR::PhysicsComp* physics_;

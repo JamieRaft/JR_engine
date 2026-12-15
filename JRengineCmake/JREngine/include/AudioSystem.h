@@ -5,24 +5,26 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include "ResourceManager.h"
 namespace JR {
 
     class AudioSystem {
     public:
         AudioSystem() = default;
         ~AudioSystem();
-
+        MIX_Mixer* GetMixer();
         bool Init(int poolSize = 16);
         void Shutdown();
 
         bool LoadAudio(const std::string& name, const std::string& filepath, bool Sfx);
        
 
-        void PlaySoundEffect(const std::string& name);
-        void PlayBackgroundMusic(const std::string& name, float volume);
+        void PlaySoundEffect(const std::string& name,JR::ResourceManager& resources);
+        void PlayBackgroundMusic(const std::string& name, float volume, JR::ResourceManager& resources);
 
 
     private:
+        
         MIX_Mixer* musicmixer;
         MIX_Track* musictrack;
         std::unordered_map<std::string, MIX_Audio*> audiomap;

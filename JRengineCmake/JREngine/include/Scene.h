@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <PhysicsSystem.h>
+#include <ResourceManager.h>
 
 namespace JR {
     class JREngine;
@@ -21,7 +22,7 @@ namespace JR {
         GameObject& SearchbyNameObject(std::string name);
         const std::vector<std::unique_ptr<GameObject>>& Objects() const noexcept { return objects_; }
         void Start(JR::PhysicsSystem& physicsSystem,
-            b2WorldId worldid);
+            b2WorldId worldid,JR::ResourceManager& resources);
         void FixedUpdate(JREngine& engine, float dt);
         void Render(JREngine& engine);
 

@@ -27,9 +27,9 @@ namespace JRgame {
     }
 
     bool DemoGame::Start(JR::JREngine& engine) {
-        
+        resources = std::make_unique<JR::ResourceManager>(*engine.GetRenderer(), audio.GetMixer());
         _Scene = SceneSerializer::FromJson(
-           "Resources/Scenes/Example.json",physics,worldid,audio,camera);
+           "Resources/Scenes/Example.json",physics,worldid,audio,camera,*resources);
         previousTime_ = currentTime_ = 0.0f;
     
 
@@ -37,7 +37,7 @@ namespace JRgame {
       JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
      auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
         playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
-        audio.PlayBackgroundMusic("background", 0.5f);
+        audio.PlayBackgroundMusic("background", 0.5f,*resources);
         engine.GetRenderer()->SetCamera(&camera);
         return true;
     }
@@ -49,7 +49,7 @@ namespace JRgame {
             SDL_FPoint playerCenter = { transform->x + 32.0f, transform->y + 32.0f };
             camera.Update(seconds, playerCenter);
         }
-        playerMovement->Update(&audio, &camera);
+        playerMovement->Update(&audio, &camera,*resources);
 
         keyboard.Update();
         physics.Update(worldid, seconds);
@@ -82,6 +82,11 @@ namespace JRgame {
         renderer->PresentFrame();
     } 
 
-    void DemoGame::Stop(JR::JREngine&) {}
+    void DemoGame::Stop(JR::JREngine&) {
+        if (resources) {
+            resources->UnloadAll();
+            resources.reset();
+        }
+    }
 
 }

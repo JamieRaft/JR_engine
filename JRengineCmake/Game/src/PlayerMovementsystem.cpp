@@ -3,7 +3,7 @@
 #include <iostream>
 #include <box2d/box2d.h>
 
-void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camera) {
+void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camera,JR::ResourceManager& resources) {
     bool moving = false;
     b2Vec2 force = { 0.0f, 0.0f };
     
@@ -19,7 +19,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
  
         force.y = -moveForce_;
         b2Vec2 impulse = { 0.0f, -jumpImpulse_ }; // Negative Y for upward jump
-        audio->PlaySoundEffect("jump");
+        audio->PlaySoundEffect("jump",resources);
         b2Body_ApplyLinearImpulseToCenter(physics_->bodyid, impulse, true);
 
         moving = true;

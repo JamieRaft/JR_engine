@@ -9,6 +9,7 @@
 #include "PhysicsSystem.h"
 #include "PlayerMovementSystem.h"
 #include "CameraSystem.h"
+#include "ResourceManager.h"
 #include <cstdint>
 #include <vector>
 
@@ -25,7 +26,7 @@ namespace JRgame {
         void Stop(JR::JREngine& engine) override;
 
     private:
-
+        std::unique_ptr<JR::ResourceManager> resources;
         JR::Scene _Scene;
         JR::PhysicsSystem physics;
         JR::AudioSystem audio;

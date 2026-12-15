@@ -22,10 +22,12 @@ namespace JR {
             }
       }
     }
-    void Scene::Start(JR::PhysicsSystem& physicsSystem,
-        b2WorldId worldid) {
+    void Scene::Start(JR::PhysicsSystem& physicsSystem,b2WorldId worldid, JR::ResourceManager& resources) {
         for (auto& object: objects_) {
-            
+            auto* tex = object->GetComponent<JR::TextureComp>();
+            if (tex) {
+                tex->init(resources);
+            }
             auto* transform = object->GetComponent<JR::TransformComp>();
             auto* physics = object->GetComponent<JR::PhysicsComp>();
             if (transform && physics) {
@@ -51,7 +53,7 @@ namespace JR {
         for (auto& Obj : objects_) {
             auto tex = Obj->GetComponent<JR::TextureComp>();
             auto transform = Obj->GetComponent<JR::TransformComp>();
-            tex->init(engine);
+         
             tex->DrawSprite(engine, transform);
         }
 

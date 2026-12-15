@@ -10,7 +10,7 @@ namespace JRgame {
     class SceneSerializer final {
     public:
         static JR::Scene FromJson(const std::string& text, JR::PhysicsSystem& physicsSystem,
-            b2WorldId worldid,JR::AudioSystem& audio,JR::CameraSystem &camera);
+            b2WorldId worldid,JR::AudioSystem& audio,JR::CameraSystem &camera,JR::ResourceManager& resources);
  /*       static std::string ToJson(const JR::Scene& scene);
         static void Save(const JR::Scene& scene, const std::filesystem::path& path);*/
     };

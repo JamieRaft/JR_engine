@@ -4,6 +4,7 @@
 #include <TextureSDL.h>
 #include <string>
 #include "../JREngine.h"
+#include "ResourceManager.h"
 
 namespace JR {
 
@@ -18,9 +19,8 @@ namespace JR {
         TextureComp(const std::string& path)
             : texturePath(path) {
         }
-       void init(JR::JREngine& engine) {
-           auto render = engine.GetRenderer();
-           comptex = render->LoadTexture(texturePath);
+       void init(JR::ResourceManager& resources) {
+             comptex = resources.GetTexture(texturePath);
          
         }
        void DrawSprite(JR::JREngine& engine,JR::TransformComp* transform) {
