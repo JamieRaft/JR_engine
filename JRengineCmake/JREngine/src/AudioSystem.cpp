@@ -36,6 +36,7 @@ namespace JR {
 
         // Create a dedicated track for background music
         musictrack = MIX_CreateTrack(musicmixer);
+        Audio = true;
         return musictrack != nullptr;
     }
 
@@ -44,7 +45,7 @@ namespace JR {
 
     void AudioSystem::PlaySoundEffect(const std::string& name,JR::ResourceManager& resources) {
         auto sound = resources.GetAudio(name);
-        if (sound) {
+        if (sound && Audio) {
          
             MIX_PlayAudio(musicmixer, sound);
             return;
@@ -55,7 +56,7 @@ namespace JR {
     void AudioSystem::PlayBackgroundMusic(const std::string& name, float volume, JR::ResourceManager& resources)
     {
         auto sound = resources.GetAudio(name);
-        if (!sound) {
+        if (!sound || !Audio) {
             std::cout << "Cannot find the music\n";
             return;
         }

@@ -25,9 +25,12 @@ namespace JRgame {
                 int tileSize = tm.value("tileSize", 64);
                 float startX = tm.value("startX", 0.0f);
                 float startY = tm.value("startY", 0.0f);
+                bool fullscreen = tm["fullScreen"];
+                float posX = tm["ScreenSize"][0].get<float>();
+                float posy = tm["ScreenSize"][1].get<float>();
                 const auto& tiles = tm.at("tiles");
                 const auto& grid = tm.at("grid");
-
+              
                 for (size_t row = 0; row < grid.size(); ++row) {
                     for (size_t col = 0; col < grid[row].size(); ++col) {
                         int tileId = grid[row][col].get<int>();
@@ -39,8 +42,9 @@ namespace JRgame {
                         const auto& blueprint = tiles[key];
                         std::string baseName = blueprint.value("name", "Tile");
                         auto& tileObj = scene.CreateObject(baseName + "_" + std::to_string(row) + "_" + std::to_string(col));
-
                         auto* transform = tileObj.AddComponent<JR::TransformComp>();
+                      
+                    
                         transform->x = startX + (col * tileSize);
                         transform->y = startY + (row * tileSize);
 
@@ -49,6 +53,9 @@ namespace JRgame {
                             if (type == "Texture") {
                                 std::string texturepath = comp.value("texture", "");
                                 auto* texture = tileObj.AddComponent<JR::TextureComp>(texturepath);
+                                transform->scaleY = comp.value("height", 0.f);
+                            
+                                transform->y = startY + (row * tileSize - transform->scaleY);
                                 texture->texturePath = texturepath;
                             }
                             else if (type == "Collision") {
@@ -64,7 +71,10 @@ namespace JRgame {
                                 else  if (coltype == "CheckPoint") {
                                     collision->m_myType = JR::EntType::Checkpoint;
                                 }
-
+                                else  if (coltype == "ENDGOAL") {
+                                    collision->m_myType = JR::EntType::ENDGOAL;
+                                    
+                                }
 
                             }
                             else if (type == "Physics") {
@@ -143,45 +153,51 @@ namespace JRgame {
           
                 }
             }
-            for (const auto& item : data["audio"]) {
-                std::string name = item["name"];
-                std::string filepath = item["path"];
-                bool sfx = item["sfx"];
-                resources.LoadAudio(name, filepath, sfx);
+            if (data.contains("audio")); {
+                std::cout << "contains audio";
+                for (const auto& item : data["audio"]) {
+                    std::string name = item["name"];
+                    std::string filepath = item["path"];
+                    bool sfx = item["sfx"];
+                    resources.LoadAudio(name, filepath, sfx);
+                }
             }
-            for (const auto& item : data["Camera"]) {
-               
-                if (item.contains("position")) {
-                    float posX = item["position"][0].get<float>();
-                    float posy = item["position"][1].get<float>();
-                    camera.setCameraPosition(posX, posy);
-                }
-                if (item.contains("ScreenDimensions")) {
-                    float posX = item["ScreenDimensions"][0].get<float>();
-                    float posy = item["ScreenDimensions"][1].get<float>();
-                    camera.SetScreenDimensions(posX, posy);
-                }
-                if (item.contains("LevelDimensions")) {
-                    float posX = item["LevelDimensions"][0].get<float>();
-                    float posy = item["LevelDimensions"][1].get<float>();
-                    camera.SetLevelDimensions(posX, posy);
-                }
-                if (item.contains("type")) {
-                    std::string type = item.value("type","");
-                    if (type == "AutoScroller") {
-                        camera.SetCameraType(JR::CameraType::AutoScroller);
+            if (data.contains("Camera")) {
+                for (const auto& item : data["Camera"]) {
+
+                    if (item.contains("position")) {
+                        float posX = item["position"][0].get<float>();
+                        float posy = item["position"][1].get<float>();
+                        camera.setCameraPosition(posX, posy);
                     }
-                    else if (type == "PlayerLock") {
-                        camera.SetCameraType(JR::CameraType::PlayerLock);
+                    if (item.contains("ScreenDimensions")) {
+                        float posX = item["ScreenDimensions"][0].get<float>();
+                        float posy = item["ScreenDimensions"][1].get<float>();
+                        camera.SetScreenDimensions(posX, posy);
                     }
+                    if (item.contains("LevelDimensions")) {
+                        float posX = item["LevelDimensions"][0].get<float>();
+                        float posy = item["LevelDimensions"][1].get<float>();
+                        camera.SetLevelDimensions(posX, posy);
+                    }
+                    if (item.contains("type")) {
+                        std::string type = item.value("type", "");
+                        if (type == "AutoScroller") {
+                            camera.SetCameraType(JR::CameraType::AutoScroller);
+                        }
+                        else if (type == "PlayerLock") {
+                            camera.SetCameraType(JR::CameraType::PlayerLock);
+                        }
+                    }
+                    if (item.contains("velocity")) {
+                        float velocity = item.value("velocity", 0.f);
+                        camera.SetScrollVelocity(velocity);
+                    }
+
+
                 }
-                if (item.contains("velocity")) {
-                    float velocity = item.value("velocity", 0.f);
-                    camera.SetScrollVelocity(velocity);
-                }
-            
-             
             }
+
             
             scene.Start( physicsSystem, worldid,resources);
             return scene;

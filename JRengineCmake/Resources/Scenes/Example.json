@@ -2,6 +2,8 @@
   "name": "Week 8 Example",
   "tilemap": {
     "tileSize": 64,
+    "ScreenSize" :[ 1000, 780 ],
+    "fullscreen": false,
     "startX": 0,
     "startY": 400,
     "tiles": {
@@ -58,6 +60,33 @@
             "CollisionType": "CheckPoint"
           }
         ]
+      },
+      "3": {
+        "components": [
+
+          {
+            "type": "Texture",
+            "texture": "Resources/goalPost.png",
+            "width": 64,
+            "height": 180
+          },
+          {
+            "type": "Physics",
+            "b2BodyId": "b2_nullBodyId",
+            "b2BodyType": "staticBody",
+            "density": 1,
+            "friction": 0.8,
+            "collisionevents": false,
+            "sensorevents": true,
+            "issensor": true
+
+
+          },
+          {
+            "type": "Collision",
+            "CollisionType": "ENDGOAL"
+          }
+        ]
       }
 
     },
@@ -70,8 +99,8 @@
       [ 1, 1, 1, 1, 0, 0, 1, 1, 1, 1 ],
       [],
       [],
-       [0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,1,1,0],
-       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0,0,0]
+       [0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3],
+       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,0,0,0,1,1,1,1,0,0,1,1,1]
     ]
   },
   "objects": [
@@ -134,9 +163,9 @@
     {
       "position": [ 0, 0 ],
       "ScreenDimensions": [ 1000, 780 ],
-      "LevelDimensions": [ 2560, 720 ],
-      "type": "AutoScroller",
-      "velocity":  10
+      "LevelDimensions": [ 2560, 780 ],
+      "type": "PlayerLock",
+      "velocity":  20
     }
   ]
 }

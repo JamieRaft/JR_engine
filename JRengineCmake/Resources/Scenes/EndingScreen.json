@@ -1,0 +1,23 @@
+{
+  "name": "Ending",
+
+  "objects": [
+    {
+      "name": "Player",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform",
+          "x": 100,
+          "y": 150
+        },
+        {
+          "type": "Texture",
+          "texture": "Resources/Sonic.png",
+          "width": 1000,
+          "height": 780
+        }
+      ]
+    }
+  ]
+}

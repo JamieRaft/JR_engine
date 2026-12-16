@@ -11,6 +11,7 @@ namespace JR {
 		void InitalisePhysicsBody(b2WorldId world, TransformComp& transform, PhysicsComp& physics,GameObject* owner);
 
 		void Update(b2WorldId& world, float time);
+		
 	private:
 		static constexpr float FixedTime = 1.f / 60.f;
 		float accumulator = 0;

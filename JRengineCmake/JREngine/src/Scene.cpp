@@ -23,6 +23,7 @@ namespace JR {
                 return *obj;
             }
       }
+        
     }
     void Scene::Start(JR::PhysicsSystem& physicsSystem,b2WorldId worldid, JR::ResourceManager& resources) {
         for (auto& object: objects_) {

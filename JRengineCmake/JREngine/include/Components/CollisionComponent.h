@@ -6,7 +6,8 @@ namespace JR {
     enum class EntType {
         Player,
         Floor,
-        Checkpoint
+        Checkpoint,
+        ENDGOAL
     };
 
 

@@ -33,7 +33,7 @@ namespace JRgame {
     bool DemoGame::Start(JR::JREngine& engine) {
         resources = std::make_unique<JR::ResourceManager>(*engine.GetRenderer(), audio.GetMixer());
         _Scene = SceneSerializer::FromJson(
-           "Resources/Scenes/Example.json",physics,worldid,audio,camera,*resources);
+           "Resources/Scenes/EndingScreen.json",physics,worldid,audio,camera,*resources);
         previousTime_ = currentTime_ = 0.0f;
     
 
@@ -48,6 +48,7 @@ namespace JRgame {
 
     void DemoGame::FixedUpdate(JR::JREngine& engine, float seconds) {
         JR::GameObject& player = _Scene.SearchbyNameObject("Player");
+
         if (auto* transform = player.GetComponent<JR::TransformComp>()) {
             // Offset by half sprite size (e.g., 32.0f) if transform->x/y is top-left
             SDL_FPoint playerCenter = { transform->x + 32.0f, transform->y + 32.0f };
@@ -63,6 +64,7 @@ namespace JRgame {
                     std::cout << "Checkpoint Pressed";
                     break;
                 }
+
             }
         }
 
@@ -116,7 +118,7 @@ namespace JRgame {
         worldDef.gravity = { 0, 100 };
         worldid = b2CreateWorld(&worldDef);
 
-        std::string scenePath = "Resources/Scenes/Example.json";
+        std::string scenePath = "Resources/Scenes/EndingScreen.json";
         if (saved == true) {
             scenePath = "Resources/Scenes/CheckpointSave.json";
         }

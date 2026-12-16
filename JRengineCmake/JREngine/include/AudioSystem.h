@@ -28,6 +28,7 @@ namespace JR {
         MIX_Mixer* musicmixer;
         MIX_Track* musictrack;
         std::unordered_map<std::string, MIX_Audio*> audiomap;
+        bool Audio = false;
     };
 }
 
