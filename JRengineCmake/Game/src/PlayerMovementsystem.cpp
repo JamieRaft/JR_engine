@@ -38,7 +38,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
 
 
     if (moving && force.x != 0.0f) {
-        b2Body_ApplyForceToCenter(physics_->bodyid, force, true);
+        b2Body_ApplyForceToCenter (physics_->bodyid, force, true);
     }
     else {
         b2Vec2 zeroVel = { 0.0f, b2Body_GetLinearVelocity(physics_->bodyid).y };

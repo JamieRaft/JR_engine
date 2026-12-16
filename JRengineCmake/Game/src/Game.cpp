@@ -54,7 +54,7 @@ namespace JRgame {
             camera.Update(seconds, playerCenter);
         }
         playerMovement->Update(&audio, &camera,*resources,&player);
-        if (keyboard.checkAction("Save", JR::Press)) {
+        if (saved  == false) {
             auto collisions = player.GetComponent<JR::CollisonComp>();
             for (auto objects : collisions->m_entities_touching_this_frame) {
                 if (objects.second == JR::EntType::Checkpoint) {

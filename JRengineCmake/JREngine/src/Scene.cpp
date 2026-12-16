@@ -18,6 +18,7 @@ namespace JR {
     GameObject& Scene::SearchbyNameObject(std::string name)
     {
         for (auto& obj : objects_) {
+            
             if (obj->GetName() == name) {
                 return *obj;
             }
