@@ -43,6 +43,7 @@ namespace JRgame {
         float currentTime_ = 0.0f;
         bool moving = false;
         bool saved = false;
+        bool finished = false;
        
      
     };

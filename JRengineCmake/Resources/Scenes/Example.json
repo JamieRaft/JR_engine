@@ -9,7 +9,13 @@
     "tiles": {
       "1": {
         "components": [
-
+          {
+            "type": "Transform",
+            "x": 100,
+            "y": 150,
+            "width": 64,
+            "height": 64
+          },
           {
             "type": "Texture",
             "texture": "Resources/grass_block.png",
@@ -24,7 +30,7 @@
             "friction": 0.8,
             "collisionevents": true,
             "sensorevents": false,
-              "issensor": false
+            "issensor": false
 
 
           },
@@ -36,6 +42,13 @@
       },
       "2": {
         "components": [
+          {
+            "type": "Transform",
+            "x": 100,
+            "y": 150,
+            "width": 64,
+            "height": 64
+          },
 
           {
             "type": "Texture",
@@ -63,12 +76,18 @@
       },
       "3": {
         "components": [
+          {
+            "type": "Transform",
+            "x": 100,
+            "y": 150,
+            "width": 64,
+            "height": 180
+          },
 
           {
             "type": "Texture",
-            "texture": "Resources/goalPost.png",
-            "width": 64,
-            "height": 180
+            "texture": "Resources/goalPost.png"
+         
           },
           {
             "type": "Physics",
@@ -111,13 +130,14 @@
         {
           "type": "Transform",
           "x": 100,
-          "y": 150
+          "y": 150,
+          "width": 64,
+          "height": 64
         },
         {
           "type": "Texture",
-          "texture": "Resources/Sonic.png",
-          "width": 64,
-          "height": 64
+          "texture": "Resources/Sonic.png"
+       
         },
         {
           "type": "Collision",

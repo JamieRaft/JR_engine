@@ -1,21 +1,29 @@
 {
   "name": "Ending",
-
+  "Camera": [
+    {
+      "position": [ 0, 0 ],
+      "ScreenDimensions": [ 1000, 780 ],
+      "LevelDimensions": [ 1000, 780 ],
+      "type": "PlayerLock"
+    }
+  ],
   "objects": [
     {
-      "name": "Player",
+      "name": "Ending",
       "active": true,
       "components": [
         {
           "type": "Transform",
-          "x": 100,
-          "y": 150
+          "x": 0,
+          "y": 0,
+          "width": 1000,
+          "height": 780
         },
         {
           "type": "Texture",
-          "texture": "Resources/Sonic.png",
-          "width": 1000,
-          "height": 780
+          "texture": "Resources/Congrats_Picture.png"
+          
         }
       ]
     }

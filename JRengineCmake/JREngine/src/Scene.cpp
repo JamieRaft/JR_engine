@@ -15,15 +15,17 @@ namespace JR {
         objects_.push_back(std::move(object));
         return result;
     }
-    GameObject& Scene::SearchbyNameObject(std::string name)
+    GameObject* Scene::SearchbyNameObject(std::string name)
     {
         for (auto& obj : objects_) {
             
             if (obj->GetName() == name) {
-                return *obj;
+                return obj.get();
             }
+       
       }
-        
+        return nullptr;
+    
     }
     void Scene::Start(JR::PhysicsSystem& physicsSystem,b2WorldId worldid, JR::ResourceManager& resources) {
         for (auto& object: objects_) {

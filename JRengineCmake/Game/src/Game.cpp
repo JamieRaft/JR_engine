@@ -33,46 +33,65 @@ namespace JRgame {
     bool DemoGame::Start(JR::JREngine& engine) {
         resources = std::make_unique<JR::ResourceManager>(*engine.GetRenderer(), audio.GetMixer());
         _Scene = SceneSerializer::FromJson(
-           "Resources/Scenes/EndingScreen.json",physics,worldid,audio,camera,*resources);
+           "Resources/Scenes/Example.json",physics,worldid,audio,camera,*resources);
         previousTime_ = currentTime_ = 0.0f;
-    
-
+            
+ 
+            JR::GameObject* player = _Scene.SearchbyNameObject("Player");
+            if (player != nullptr) {
+                if (auto* sonicphysics = player->GetComponent<JR::PhysicsComp>()) {
+                    playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
+                }
+            }
+         
+        
+      
      
-      JR::GameObject& player=  _Scene.SearchbyNameObject("Player");
-     auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
-        playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
+      
+      
+
         audio.PlayBackgroundMusic("background", 0.5f,*resources);
         engine.GetRenderer()->SetCamera(&camera);
         return true;
     }
 
     void DemoGame::FixedUpdate(JR::JREngine& engine, float seconds) {
-        JR::GameObject& player = _Scene.SearchbyNameObject("Player");
+        if (playerMovement) {
+            JR::GameObject* player = _Scene.SearchbyNameObject("Player");
 
-        if (auto* transform = player.GetComponent<JR::TransformComp>()) {
-            // Offset by half sprite size (e.g., 32.0f) if transform->x/y is top-left
-            SDL_FPoint playerCenter = { transform->x + 32.0f, transform->y + 32.0f };
-            camera.Update(seconds, playerCenter);
-        }
-        playerMovement->Update(&audio, &camera,*resources,&player);
-        if (saved  == false) {
-            auto collisions = player.GetComponent<JR::CollisonComp>();
-            for (auto objects : collisions->m_entities_touching_this_frame) {
-                if (objects.second == JR::EntType::Checkpoint) {
-                    SceneSerializer::Save(_Scene, "Resources/Scenes/CheckpointSave.json", camera);
-                    saved = true;
-                    std::cout << "Checkpoint Pressed";
-                    break;
-                }
-
+            if (auto* transform = player->GetComponent<JR::TransformComp>()) {
+                // Offset by half sprite size (e.g., 32.0f) if transform->x/y is top-left
+                SDL_FPoint playerCenter = { transform->x + 32.0f, transform->y + 32.0f };
+                camera.Update(seconds, playerCenter);
             }
-        }
+            playerMovement->Update(&audio, &camera, *resources, player);
+            if (saved == false) {
+                auto collisions = player->GetComponent<JR::CollisonComp>();
+                for (auto objects : collisions->m_entities_touching_this_frame) {
+                    if (objects.second == JR::EntType::Checkpoint) {
+                        SceneSerializer::Save(_Scene, "Resources/Scenes/CheckpointSave.json", camera);
+                        saved = true;
+                        std::cout << "Checkpoint Pressed";
+                        break;
+                    }
+                    else if (objects.second == JR::EntType::ENDGOAL) {
+                        
+                        finished = true;
+                        ReloadScene();
+                        break;
+                    }
 
-        keyboard.Update();
-        physics.Update(worldid, seconds);
-        auto* newtransform = player.GetComponent<JR::TransformComp>();
-        if (newtransform->y > camera.GetViewportDimensions().y) {
-            ReloadScene();
+                }
+            }
+
+
+
+            keyboard.Update();
+            physics.Update(worldid, seconds);
+            auto* newtransform = player->GetComponent<JR::TransformComp>();
+            if (newtransform != nullptr && newtransform->y > camera.GetViewportDimensions().y ) {
+                ReloadScene();
+            }
         }
         _Scene.FixedUpdate(engine, seconds);
         previousTime_ = currentTime_;
@@ -118,17 +137,28 @@ namespace JRgame {
         worldDef.gravity = { 0, 100 };
         worldid = b2CreateWorld(&worldDef);
 
-        std::string scenePath = "Resources/Scenes/EndingScreen.json";
+        std::string scenePath = "Resources/Scenes/Example.json";
         if (saved == true) {
             scenePath = "Resources/Scenes/CheckpointSave.json";
+            saved = false;
+        }
+        else if(finished == true) {
+            scenePath = "Resources/Scenes/EndingScreen.json";
+            finished = false;
         }
 
         _Scene = SceneSerializer::FromJson(scenePath, physics, worldid, audio, camera, *resources);
 
         // 3. Rebind playerMovement to the newly loaded Player's PhysicsComp
-        JR::GameObject& player = _Scene.SearchbyNameObject("Player");
-        auto sonicphysics = player.GetComponent<JR::PhysicsComp>();
-        playerMovement = std::make_unique<PlayerMovementSystem>(sonicphysics, &keyboard);
+        JR::GameObject* player = _Scene.SearchbyNameObject("Player");
+        if (player != nullptr) {
+            auto sonic = player->GetComponent<JR::PhysicsComp>();
+            playerMovement = std::make_unique<PlayerMovementSystem>(sonic, &keyboard);
+        }
+        else {
+            playerMovement.reset();
+        }
+    
     }
 
 }

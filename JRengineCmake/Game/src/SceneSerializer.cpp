@@ -25,9 +25,8 @@ namespace JRgame {
                 int tileSize = tm.value("tileSize", 64);
                 float startX = tm.value("startX", 0.0f);
                 float startY = tm.value("startY", 0.0f);
-                bool fullscreen = tm["fullScreen"];
-                float posX = tm["ScreenSize"][0].get<float>();
-                float posy = tm["ScreenSize"][1].get<float>();
+            
+         
                 const auto& tiles = tm.at("tiles");
                 const auto& grid = tm.at("grid");
               
@@ -42,20 +41,27 @@ namespace JRgame {
                         const auto& blueprint = tiles[key];
                         std::string baseName = blueprint.value("name", "Tile");
                         auto& tileObj = scene.CreateObject(baseName + "_" + std::to_string(row) + "_" + std::to_string(col));
-                        auto* transform = tileObj.AddComponent<JR::TransformComp>();
+                  
                       
-                    
-                        transform->x = startX + (col * tileSize);
-                        transform->y = startY + (row * tileSize);
+                      
+        
 
                         for (const auto& comp : blueprint["components"]) {
                             std::string type = comp["type"];
+                            if (type == "Transform") {
+                                auto* transform = tileObj.AddComponent<JR::TransformComp>();
+                                transform->x = startX + (col * tileSize);
+                     
+                                transform->scaleX = comp.value("width", 0.f);
+                                transform->scaleY = comp.value("height", 0.f);
+                                transform->y = startY + (row * tileSize - transform->scaleY);
+                            }
                             if (type == "Texture") {
                                 std::string texturepath = comp.value("texture", "");
                                 auto* texture = tileObj.AddComponent<JR::TextureComp>(texturepath);
-                                transform->scaleY = comp.value("height", 0.f);
+                             
                             
-                                transform->y = startY + (row * tileSize - transform->scaleY);
+                          
                                 texture->texturePath = texturepath;
                             }
                             else if (type == "Collision") {
@@ -100,19 +106,23 @@ namespace JRgame {
             }
 
             for (const auto& item : data["objects"]) {
+        
                 auto& object = scene.CreateObject(item["name"].get<std::string>());
+    
                 for (const auto& comp : item["components"]) {
                     std::string type = comp["type"];
                     if (type == "Transform") {
                         auto* transform = object.AddComponent<JR::TransformComp>();
                         transform->x = comp.value("x", 0.0f);
                         transform->y = comp.value("y", 0.0f);
+                        transform->scaleX = comp.value("width", 0.f);
+                        transform->scaleY = comp.value("height", 0.f);
                     }
                     else if (type == "Texture") {
                         std::string texturepath = comp.value("texture", "");
                         auto* texture = object.AddComponent<JR::TextureComp>(texturepath);
                         texture->texturePath = texturepath;
-                        
+                      
                     }
                     else if (type == "Collision") {
                         auto* collision = object.AddComponent<JR::CollisonComp>();
@@ -153,7 +163,7 @@ namespace JRgame {
           
                 }
             }
-            if (data.contains("audio")); {
+            if (data.contains("audio")) {
                 std::cout << "contains audio";
                 for (const auto& item : data["audio"]) {
                     std::string name = item["name"];
@@ -227,7 +237,9 @@ namespace JRgame {
                     item["components"].push_back({
                         {"type", "Transform"},
                         {"x", transform->x},
-                        {"y", transform->y}
+                        {"y", transform->y},
+                        { "width", transform->scaleX },
+                         { "height", transform->scaleX },
                         });
                 }
                 if (const auto* texture = object->GetComponent<JR::TextureComp>()) {
