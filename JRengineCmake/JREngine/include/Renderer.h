@@ -28,7 +28,7 @@ namespace JR {
 		bool VsyncEnabled() const noexcept;
 		void    Clear(std::uint8_t red, std::uint8_t green, std::uint8_t blue);
 		void    DrawSomething();
-		void BeginFrame();		//Clear the previous frame and prepare for rendering the next frame	
+	
 		void PresentFrame();	//Present the rendered frame to the screen
 		bool GetRenderer();
 		void DrawSpriteImmediate(const Texture& tex, Rect rect); //Draw a sprite immediately to the screen, without sorting or batching
@@ -44,7 +44,6 @@ namespace JR {
 		struct Impl;
 		std::unique_ptr<Impl> impl_;
 		JR::CameraSystem* ActiveCamera;
-		//In lieu of a resource manager, we will just store the textures in a map for now.
-		std::unordered_map<std::string, std::unique_ptr<Texture>> textures_;
+	
 	};
 }

@@ -1,5 +1,5 @@
 #include "Game.h"
-#include <Game.h>
+
 #include <SceneSerializer.h>
 #include <algorithm>
 #include "Components/TransformComp.h"
@@ -50,7 +50,7 @@ namespace JRgame {
       
       
 
-        audio.PlayBackgroundMusic("background", 0.5f,*resources);
+        audio.PlayBackgroundMusic("background", 0.5f,*resources,-1);
         engine.GetRenderer()->SetCamera(&camera);
         return true;
     }

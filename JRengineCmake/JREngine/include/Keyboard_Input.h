@@ -29,7 +29,9 @@ namespace JR {
 
 
 	private:
+		// map the stores all the names and representing keys for each action
 		std::map<std::string,Keys> actions;
+		// array that stores the state of each of the sdl keys
 		std::array<bool, 512> previousKeystate_{ };
 
 	};

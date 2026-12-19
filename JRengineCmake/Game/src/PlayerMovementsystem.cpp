@@ -8,7 +8,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
     bool moving = false;
     bool grounded = false;
     b2Vec2 force = { 0.0f, 0.0f };
-  
+  // check if any of the player movement actions are happening and if so move the player else dont move the player
     if (keyboard_->checkAction("MoveRight", JR::Hold)) {
         force.x = moveForce_;
         moving = true;
@@ -18,6 +18,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
         moving = true;
     } 
     if (keyboard_->checkAction("JUMP", JR::Press)) {
+        // only jump if the player is colliding with any piece of the floor
         auto collisions = gameobject->GetComponent<JR::CollisonComp>();
         for (auto objects : collisions->m_entities_touching_this_frame) {
             if (objects.second == JR::EntType::Floor) {
@@ -41,6 +42,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
         b2Body_ApplyForceToCenter (physics_->bodyid, force, true);
     }
     else {
+        // if not moving stop the player from  moving
         b2Vec2 zeroVel = { 0.0f, b2Body_GetLinearVelocity(physics_->bodyid).y };
         b2Body_SetLinearVelocity(physics_->bodyid, zeroVel);
     }
@@ -49,6 +51,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
         SDL_FPoint viewSize = camera->GetViewportDimensions();
  
         const float PlayerWidth = 64.0f;
+        // make sure the player can never go off screen with each camera
         float minX = camPos.x;
         float maxX = camPos.x + viewSize.x - PlayerWidth;
 

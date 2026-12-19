@@ -1,6 +1,7 @@
 #include "CameraSystem.h"
 #include <algorithm>
 #include <iostream>
+//Lots of getters and setters used in sceneSerializer to set up the Camera
 void JR::CameraSystem::SetScreenDimensions(float screensizex,float screensizey)
 {
     camera.ViewportDimensions = { screensizex,screensizey };
@@ -27,10 +28,11 @@ void JR::CameraSystem::SetScrollVelocity(float vel)
 
 void JR::CameraSystem::Update(float dt, SDL_FPoint playerCenter)
 {
+    //depending on the type of camera eith move at the constant speed already set or follow the player
     if (camera.type == CameraType::AutoScroller) {
     
         camera.position.x += camera.velocity.x * dt;
-        //camera.position.y += camera.velocity.y * dt;
+ 
 
     }
     else if (camera.type == CameraType::PlayerLock) {
@@ -40,7 +42,7 @@ void JR::CameraSystem::Update(float dt, SDL_FPoint playerCenter)
     
     }
 
-    // Clamp camera so it never scrolls past the edges of the level
+    // Set values to make sure the camera never goes beyond the level bounds
     float maxX = std::max(0.0f, camera.WorldDimensions.x - camera.ViewportDimensions.x);
     float maxY = std::max(0.0f, camera.WorldDimensions.y - camera.ViewportDimensions.y);
     

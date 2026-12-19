@@ -49,10 +49,7 @@ namespace JR {
 		throw std::logic_error("Not implemented yet");
 	}
 
-	void Renderer::BeginFrame()
-	{
-		throw std::logic_error("Not implemented yet");
-	}
+
 
 	void Renderer::PresentFrame()
 	{
@@ -81,19 +78,22 @@ namespace JR {
 	}
 
 	void Renderer::DrawSpriteImmediate(const Texture& tex, Rect rect) {
+		// cast the Texture to an SdlTexture
 		auto sdlTex = dynamic_cast<const JR::TextureSDL*>(&tex);
+		//make a float rectangle based of the rectangle for the sprite
 		SDL_FRect dst;
 		dst.x = rect.x;
 		dst.y = rect.y;
 		dst.w = rect.width;
 		dst.h = rect.height;
+		// based on the current camera position changes were the sprite is on the screen (could also be off screen)
 		if (ActiveCamera) {
 			SDL_FPoint camPos = ActiveCamera->GetPosition();
 			dst.x -= std::round(camPos.x);
 			dst.y -= std::round(camPos.y);
 		}
 	
-		
+		// renders the texture
 		SDL_RenderTexture(impl_->renderers.get(),sdlTex->NativeTexture(), nullptr, &dst);
 
 	

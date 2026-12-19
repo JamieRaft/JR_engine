@@ -29,6 +29,7 @@ namespace JR {
     private:
         std::string name_;
         std::uint64_t nextId_ = 1;
+        // vector of objects
         std::vector<std::unique_ptr<GameObject>> objects_;
     };
 }

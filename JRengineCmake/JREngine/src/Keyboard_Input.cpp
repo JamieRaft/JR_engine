@@ -1,11 +1,11 @@
-#include "Keyboard_Input.h"
-#include "Keyboard_Input.h"
+#include "Keyboard_Input.h"  
 #include <SDL3/SDL.h>
 namespace JR {
 	SDL_Scancode ToScancode(JR::Keys key)
 	{
 		switch (key)
 		{
+			//Sets the enum key class to sdl keys
 		case JR::Keys::W:   return SDL_SCANCODE_W;
 		case JR::Keys::Q:   return SDL_SCANCODE_Q;
 		case JR::Keys::E:   return SDL_SCANCODE_E;
@@ -48,23 +48,28 @@ namespace JR {
 	Keyboard_Input::~Keyboard_Input()
 	{
 	}
+	
 	bool Keyboard_Input::isKeyDown(Keys key) {
+		// checks if the current key is down
 		const bool* current = SDL_GetKeyboardState(nullptr);
 
 		return current[ToScancode(key)];
 	}
 	bool Keyboard_Input::isKeyReleased(Keys key) {
+		//checks if the key is currently up and if last frame it was down
 		const bool* current = SDL_GetKeyboardState(nullptr);
 		return !current[ToScancode(key)] &&previousKeystate_[ToScancode(key)];
 	}
 	bool Keyboard_Input::isKeyPressed(Keys key) {
+		//checks if key is currently down and if last frame it was up
 		const bool* current = SDL_GetKeyboardState(nullptr);
 
 		return current[ToScancode(key)] &&!previousKeystate_[ToScancode(key)];
-		return false;
+	
 	}
 	
 	void Keyboard_Input::Update() {
+		// checks all the state of all the sdl codes and sets them to the previous state
 		const bool* current = SDL_GetKeyboardState(nullptr);
 	
 		for (int i = 0; i < SDL_SCANCODE_COUNT; ++i)
@@ -72,10 +77,11 @@ namespace JR {
 	}
 	  
 	void Keyboard_Input::setAction(Keys key, std::string actionName) {
-		
+		// sets the same of the desired action to the desired key
 		actions[actionName] = key;
 	}
 	bool Keyboard_Input::checkAction(std::string actionName,ActionType actiontype) {
+		// checks if the action exists then checks if the action is happening based of the key type
 		auto it = actions.find(actionName);
 		if (it != actions.end()) {
 			switch (actiontype)

@@ -25,6 +25,7 @@ namespace JR {
 			return componentPtr;
 		}
 		template<class T, class ... Args>
+		// searches through all the objects components until it finds the desired component returns null if it doesnt have the component
 		T* GetComponent(Args&&... args) noexcept {
 
 			for (const auto& component : components) {
@@ -33,6 +34,7 @@ namespace JR {
 			}
 			return nullptr;
 		}
+		// Checks if the gameobject has a component or nor
 		template<class T>
 		bool HasComponent() {
 			for (const auto& component : components) {

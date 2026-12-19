@@ -31,7 +31,7 @@ namespace JR {
     private:
         Renderer& renderer_;
         MIX_Mixer* musicmixer = nullptr;
-
+        // maps that store all the textures and audios with their names
         std::unordered_map<std::string, std::unique_ptr<Texture>> textures_;
         std::unordered_map<std::string, MIX_Audio*> audiomap;
     };

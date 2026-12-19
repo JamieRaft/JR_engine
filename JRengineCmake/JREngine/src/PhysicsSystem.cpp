@@ -1,11 +1,11 @@
 #include "PhysicsSystem.h"
-#include "PhysicsSystem.h"
 #include "GameObject.h"
 #include "Components/CollisionComponent.h"
 namespace JR {
 
 	void JR::PhysicsSystem::InitalisePhysicsBody(b2WorldId world, TransformComp& transform, PhysicsComp& physics,GameObject* owner)
 	{
+		// creating a box2d body for each gameobject that has a physics and transform component
 		b2BodyDef body = b2DefaultBodyDef();
 		body.type = physics.type;
 		body.position = { transform.x,transform.y };
@@ -36,13 +36,13 @@ namespace JR {
 			accumulator -= FixedTime;
 
 		}
-		// Poll collisions immediately after each physics step
+		// Checking for every collison with sensors and regular objects
 		b2ContactEvents contactEvents = b2World_GetContactEvents(world);
 		b2SensorEvents sensorevents = b2World_GetSensorEvents(world);
 
 		for (int i = 0; i < sensorevents.beginCount; ++i) {
 			b2SensorBeginTouchEvent* sensor = &sensorevents.beginEvents[i];
-
+			// for every sensorevent get both of the box2d bodies and cast them to their game objects
 			auto firstBody = b2Shape_GetBody(sensor->sensorShapeId);
 			auto secondBody = b2Shape_GetBody(sensor->visitorShapeId);
 
@@ -50,19 +50,13 @@ namespace JR {
 			auto ent1 = static_cast<JR::GameObject*>(b2Body_GetUserData(firstBody));
 			auto ent2 = static_cast<JR::GameObject*>(b2Body_GetUserData(secondBody));
 
-		
-
-				//Check if the two entities that are touching have the CollisionResponseComponent			if (registry.any_of<CollisionResponseComponent>(ent1) && registry.any_of<CollisionResponseComponent>(ent2))
+	
 			
-				//This is where the collision response happens.
-				//In this case we get the health components and apply damage.
-			
-
+			// check if both gameobjects have a collision component and that they arent the same gameobejct
 
 				if (ent1->GetComponent<JR::CollisonComp>() && ent2->GetComponent<JR::CollisonComp>() && ent1 != ent2)
 				{
-					//This is where the collision response happens.
-					//In this case we get the health components and apply damage.
+					// get both collison components and add the other gameobject to the entities touching this frame
 					auto* collision1 = ent1->GetComponent<JR::CollisonComp>();
 					auto* collision2 = ent2->GetComponent<JR::CollisonComp>();
 				
@@ -79,13 +73,14 @@ namespace JR {
 
 		for (int i = 0; i < contactEvents.beginCount; ++i) {
 			b2ContactBeginTouchEvent* beginEvent = contactEvents.beginEvents + i;
-
+			//get both box2d bodies that are colliding and cast them to their gameobjects
 			b2BodyId bodyA = b2Shape_GetBody(beginEvent->shapeIdA);
 			b2BodyId bodyB = b2Shape_GetBody(beginEvent->shapeIdB);
 			auto ent1 = static_cast<JR::GameObject*>(b2Body_GetUserData(bodyA));
 			auto ent2 = static_cast<JR::GameObject*>(b2Body_GetUserData(bodyB));
-
+			// check if both gameobjects have a collision component and that they arent the same gameobejct// check if both gameobjects have a collision component and that they arent the same gameobejct
 			if ((ent1->GetComponent<JR::CollisonComp>() && ent2->GetComponent<JR::CollisonComp>()) && ent1 != ent2) {
+				// get both collison components and add the other gameobject to the entities touching this frame
 				auto* collison1 = ent1->GetComponent<JR::CollisonComp>();
 				auto* collison2 = ent2->GetComponent<JR::CollisonComp>();
 
@@ -99,23 +94,20 @@ namespace JR {
 		{
 			b2ContactEndTouchEvent* contact = &contactEvents.endEvents[i];
 
-			//Get two touching bodies 
+			//Get the bodies that are no longer colliding and cast them to their gameobjects
 			auto bodyA = b2Shape_GetBody(contact->shapeIdA);
 			auto bodyB = b2Shape_GetBody(contact->shapeIdB);
 
 
-			//Important: Get the two entities from the touching b2Bodies
-			// Note here we get cast the void* into a uintptr_t and finally into an entt::entity
-			// The entt entity ID (32bits) is easily stored in the void pointer, saving us from pointing to a memory location (64 bits) 
 			auto ent1 = static_cast<JR::GameObject*>(b2Body_GetUserData(bodyA));
 			auto ent2 = static_cast<JR::GameObject*>(b2Body_GetUserData(bodyB));
 
+			// check if both gameobjects have a collision component and that they arent the same gameobejct
 			
-				//Check if the two entities that are touching have the CollisionResponseComponent AND a health component
 			if (ent1->GetComponent<JR::CollisonComp>() && ent2->GetComponent<JR::CollisonComp>() && ent1 != ent2)
 			{
-				//This is where the collision response happens.
-				//In this case we get the health components and apply damage.
+				// get both gameobjects collision component and erase the other gameobject from entities touching this frame
+			
 				auto* collision1 = ent1->GetComponent<JR::CollisonComp>();
 				auto* collision2 = ent2->GetComponent<JR::CollisonComp>();
 
@@ -130,24 +122,21 @@ namespace JR {
 		{
 			b2SensorEndTouchEvent* sensor = &sensorevents.endEvents[i];
 
-			//Get two touching bodies 
+			//Get the bodies that are no longer colliding and cast them to their gameobjects
 			auto firstBody = b2Shape_GetBody(sensor->sensorShapeId);
 			auto secondBody = b2Shape_GetBody(sensor->visitorShapeId);
 
 
 
-			//Important: Get the two entities from the touching b2Bodies
-			// Note here we get cast the void* into a uintptr_t and finally into an entt::entity
-			// The entt entity ID (32bits) is easily stored in the void pointer, saving us from pointing to a memory location (64 bits) 
+
 			auto ent1 = static_cast<JR::GameObject*>(b2Body_GetUserData(firstBody));
 			auto ent2 = static_cast<JR::GameObject*>(b2Body_GetUserData(secondBody));
 
-
-			//Check if the two entities that are touching have the CollisionResponseComponent AND a health component
+			// check if both gameobjects have a collision component and that they arent the same gameobejct
+	
 			if (ent1->GetComponent<JR::CollisonComp>() && ent2->GetComponent<JR::CollisonComp>() && ent1 != ent2)
 			{
-				//This is where the collision response happens.
-				//In this case we get the health components and apply damage.
+				// get both gameobjects collision component and erase the other gameobject from entities touching this frame
 				auto* collision1 = ent1->GetComponent<JR::CollisonComp>();
 				auto* collision2 = ent2->GetComponent<JR::CollisonComp>();
 

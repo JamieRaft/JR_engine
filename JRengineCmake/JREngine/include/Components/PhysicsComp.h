@@ -7,7 +7,7 @@ namespace JR {
     class PhysicsComp : public Component {
      
      public:
-         
+         // Variables For box2d physics
             b2BodyId bodyid = b2_nullBodyId;
             b2BodyType type = b2_dynamicBody;
             float density = 1.0f;

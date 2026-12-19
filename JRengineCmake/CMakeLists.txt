@@ -89,82 +89,43 @@ FetchContent_MakeAvailable(nlohmannJSON)
 
 
 
-add_library(JREngine STATIC JREngine/src/JREngine.cpp     JREngine/src/Scene.cpp)
-add_library(PhysicsSystem STATIC JREngine/src/PhysicsSystem.cpp)
-add_library(Inputs STATIC JREngine/src/Keyboard_Input.cpp)
-add_library(Game STATIC Game/src/Game.cpp    Game/src/SceneSerializer.cpp )
-add_library(Camera STATIC JREngine/src/CameraSystem.cpp)
-add_library(PlayerMovement STATIC Game/src/PlayerMovementsystem.cpp)
-add_library(Renderer STATIC JREngine/src/Renderer.cpp )
-add_library(Texture INTERFACE JREngine/include/Texture.h)
-add_library(Components INTERFACE JREngine/include/Components/Components.h)
-add_library(TransformComp INTERFACE JREngine/include/Components/TransformComp.h)
-add_library(TextureComp INTERFACE JREngine/include/Components/TextureComp.h)
-add_library(PhysicsComp INTERFACE JREngine/include/Components/PhysicsComp.h)
-add_library(TextureSDL STATIC JREngine/src/TextureSDL.cpp)
-add_library(GameObject STATIC JREngine/src/GameObject.cpp)
-add_library(Audio STATIC JREngine/src/AudioSystem.cpp)
-add_library(Collision INTERFACE JREngine/include/Components/CollisionComponent.h)
+add_library(JREngine STATIC JREngine/src/JREngine.cpp JREngine/src/TextureSDL.cpp
+JREngine/src/Renderer.cpp  JREngine/src/CameraSystem.cpp  
+JREngine/src/Keyboard_Input.cpp  JREngine/src/Scene.cpp  JREngine/src/PhysicsSystem.cpp
+JREngine/src/GameObject.cpp JREngine/src/AudioSystem.cpp JREngine/src/ResourceManager.cpp)
 
-add_library(Resources STATIC JREngine/src/ResourceManager.cpp)
+
+add_library(Game STATIC Game/src/Game.cpp Game/src/PlayerMovementsystem.cpp   Game/src/SceneSerializer.cpp )
+
+
+
+
+
+
 
 
 add_executable(GameApp GameApp/src/GameApp.cpp)
 
 target_include_directories(JREngine PUBLIC JREngine/include )
-target_include_directories(Renderer PUBLIC JREngine/include)
-target_include_directories(TextureSDL PUBLIC JREngine/include)
-target_include_directories(GameObject PUBLIC JREngine/include)
-target_include_directories(PhysicsSystem PUBLIC JREngine/include)
-target_include_directories(Audio PUBLIC JREngine/include)
-target_include_directories(Inputs PUBLIC JREngine/include)
-target_include_directories(Camera PUBLIC JREngine/include)
-target_include_directories(Components INTERFACE JREngine/include JREngine/include/Components)
-target_include_directories(Resources PUBLIC JREngine/include)
-
-
 
 target_include_directories(Game PUBLIC Game/include )
-target_include_directories(PlayerMovement PUBLIC Game/include  JREngine/include )
-target_link_libraries(Game PUBLIC JREngine)
-target_link_libraries(Game PUBLIC PlayerMovement Camera)
-target_link_libraries(JREngine PRIVATE SDL3::SDL3  )
-target_link_libraries(JREngine PRIVATE SDL3_image::SDL3_image)
-target_link_libraries(JREngine PRIVATE box2d)
-target_link_libraries(Game PUBLIC box2d nlohmann_json::nlohmann_json)
-target_link_libraries(PlayerMovement PRIVATE box2d)
-target_link_libraries(PhysicsSystem PRIVATE box2d)
-target_link_libraries(PhysicsSystem PRIVATE TransformComp)
-target_link_libraries(PhysicsSystem PRIVATE PhysicsComp  GameObject Collision)
-target_link_libraries(PlayerMovement PRIVATE PhysicsComp Audio)
-target_link_libraries(Renderer PRIVATE SDL3::SDL3)
-target_link_libraries(Audio PUBLIC SDL3::SDL3 SDL3_mixer::SDL3_mixer)
-target_link_libraries(Resources PUBLIC SDL3::SDL3 SDL3_mixer::SDL3_mixer Audio)
-target_link_libraries(Renderer PRIVATE SDL3_image::SDL3_image)
-target_link_libraries(TextureSDL PRIVATE SDL3::SDL3)
-target_link_libraries(Inputs PRIVATE SDL3::SDL3)
-target_link_libraries(Camera PRIVATE SDL3::SDL3)
-target_link_libraries(GameApp PUBLIC JREngine)
+
+
+
+
+
+
+target_link_libraries(Game PUBLIC  JREngine nlohmann_json::nlohmann_json)
+target_link_libraries(JREngine PUBLIC SDL3::SDL3  SDL3_image::SDL3_image box2d SDL3_mixer::SDL3_mixer)
+
+
+
 
 target_link_libraries(GameApp PRIVATE Game)
-target_include_directories(Components INTERFACE JREngine/include)
-target_link_libraries(GameObject PUBLIC Components Collision)
-target_link_libraries(TransformComp INTERFACE Components)
-
-target_include_directories(Collision INTERFACE JREngine/include)
-target_link_libraries(Collision INTERFACE Components)
-target_link_libraries(JREngine PUBLIC Renderer)
-target_link_libraries(Renderer PUBLIC TextureSDL)
 
 
-target_link_libraries(TextureComp INTERFACE Resources)
-target_link_libraries(Game PRIVATE Renderer)
-target_link_libraries(Game PRIVATE GameObject)
-target_link_libraries(Game PRIVATE TransformComp)
-target_link_libraries(Game PRIVATE TextureComp)
-target_link_libraries(Game PRIVATE Inputs Resources)
-target_link_libraries(Game PRIVATE PhysicsSystem Audio)
-target_link_libraries(JREngine PUBLIC Audio)
+
+
 
 
 

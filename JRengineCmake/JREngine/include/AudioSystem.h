@@ -20,7 +20,7 @@ namespace JR {
        
 
         void PlaySoundEffect(const std::string& name,JR::ResourceManager& resources);
-        void PlayBackgroundMusic(const std::string& name, float volume, JR::ResourceManager& resources);
+        void PlayBackgroundMusic(const std::string& name, float volume, JR::ResourceManager& resources,int loops);
 
 
     private:
