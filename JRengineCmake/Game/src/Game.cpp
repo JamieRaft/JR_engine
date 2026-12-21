@@ -25,8 +25,7 @@ namespace JRgame {
         keyboard.setAction(JR::Keys::W, "MoveUp");
         keyboard.setAction(JR::Keys::A, "MoveLeft");
         keyboard.setAction(JR::Keys::SpaceBar, "JUMP");
-        keyboard.setAction(JR::Keys::Q, "Save");
-        keyboard.setAction(JR::Keys::R, "Reset");
+
 
     }
 
@@ -71,7 +70,7 @@ namespace JRgame {
                     if (objects.second == JR::EntType::Checkpoint) {
                         SceneSerializer::Save(_Scene, "Resources/Scenes/CheckpointSave.json", camera);
                         saved = true;
-                        std::cout << "Checkpoint Pressed";
+                       
                         break;
                     }
                  

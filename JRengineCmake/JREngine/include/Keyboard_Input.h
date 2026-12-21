@@ -20,9 +20,9 @@ namespace JR {
 		~Keyboard_Input();
 
 		void Update();
-		bool isKeyPressed(Keys key);
-		bool isKeyDown(Keys key);
-		bool isKeyReleased(Keys key);
+		bool isKeyPressed(Keys key, const bool* current);
+		bool isKeyDown(Keys key,const bool* current);
+		bool isKeyReleased(Keys key, const bool* current);
 
 		void setAction(Keys key,std::string actionName);
 		bool checkAction(std::string actionName,ActionType actiontype);

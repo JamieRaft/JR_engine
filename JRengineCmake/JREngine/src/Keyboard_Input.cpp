@@ -37,6 +37,7 @@ namespace JR {
 		case JR::Keys::UpArrow:   return SDL_SCANCODE_UP;
 		case JR::Keys::DownArrow:   return SDL_SCANCODE_DOWN;
 		case JR::Keys::SpaceBar:   return SDL_SCANCODE_SPACE;
+
 		}
 
 		return SDL_SCANCODE_UNKNOWN;
@@ -49,20 +50,19 @@ namespace JR {
 	{
 	}
 	
-	bool Keyboard_Input::isKeyDown(Keys key) {
-		// checks if the current key is down
-		const bool* current = SDL_GetKeyboardState(nullptr);
+	bool Keyboard_Input::isKeyDown(Keys key,const bool* current) {
+	
 
 		return current[ToScancode(key)];
 	}
-	bool Keyboard_Input::isKeyReleased(Keys key) {
+	bool Keyboard_Input::isKeyReleased(Keys key, const bool* current) {
 		//checks if the key is currently up and if last frame it was down
-		const bool* current = SDL_GetKeyboardState(nullptr);
+
 		return !current[ToScancode(key)] &&previousKeystate_[ToScancode(key)];
 	}
-	bool Keyboard_Input::isKeyPressed(Keys key) {
+	bool Keyboard_Input::isKeyPressed(Keys key, const bool* current) {
 		//checks if key is currently down and if last frame it was up
-		const bool* current = SDL_GetKeyboardState(nullptr);
+
 
 		return current[ToScancode(key)] &&!previousKeystate_[ToScancode(key)];
 	
@@ -82,18 +82,20 @@ namespace JR {
 	}
 	bool Keyboard_Input::checkAction(std::string actionName,ActionType actiontype) {
 		// checks if the action exists then checks if the action is happening based of the key type
+			// checks if the current key is down
+		const bool* current = SDL_GetKeyboardState(nullptr);
 		auto it = actions.find(actionName);
 		if (it != actions.end()) {
 			switch (actiontype)
 			{
 			case JR::Press:
-				return isKeyPressed(it->second);
+				return isKeyPressed(it->second,current);
 				break;
 			case JR::Hold:
-				return isKeyDown(it->second);
+				return isKeyDown(it->second,current);
 				break;
 			case JR::Release:
-				return isKeyReleased(it->second);
+				return isKeyReleased(it->second,current);
 				break;
 			default:
 				break;

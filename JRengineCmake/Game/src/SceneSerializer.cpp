@@ -168,7 +168,7 @@ namespace JRgame {
                 }
             }
             if (data.contains("audio")) {
-                std::cout << "contains audio";
+ 
                 for (const auto& item : data["audio"]) {
                     std::string name = item["name"];
                     std::string filepath = item["path"];
