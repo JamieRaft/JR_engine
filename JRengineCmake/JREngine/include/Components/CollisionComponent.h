@@ -15,7 +15,7 @@ namespace JR {
 
         public:
         // unordered map that stores the gameobjects colliding with this entity and what entity type they all are
-        std::unordered_map<GameObject*, EntType> m_entities_touching_this_frame;
+        std::unordered_map<GameObject*, EntType> objects_collidingwith;
         EntType m_myType;
 
 

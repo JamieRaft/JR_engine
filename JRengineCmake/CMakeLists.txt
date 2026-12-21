@@ -31,7 +31,7 @@ FetchContent_Declare(
 )
 
 
- 
+
 
 FetchContent_MakeAvailable(SDL3)
 
@@ -98,36 +98,16 @@ JREngine/src/GameObject.cpp JREngine/src/AudioSystem.cpp JREngine/src/ResourceMa
 add_library(Game STATIC Game/src/Game.cpp Game/src/PlayerMovementsystem.cpp   Game/src/SceneSerializer.cpp )
 
 
-
-
-
-
-
-
 add_executable(GameApp GameApp/src/GameApp.cpp)
 
 target_include_directories(JREngine PUBLIC JREngine/include )
 
 target_include_directories(Game PUBLIC Game/include )
 
-
-
-
-
-
 target_link_libraries(Game PUBLIC  JREngine nlohmann_json::nlohmann_json)
 target_link_libraries(JREngine PUBLIC SDL3::SDL3  SDL3_image::SDL3_image box2d SDL3_mixer::SDL3_mixer)
 
-
-
-
 target_link_libraries(GameApp PRIVATE Game)
-
-
-
-
-
-
 
 if(WIN32)
 	add_custom_target(StageRuntime

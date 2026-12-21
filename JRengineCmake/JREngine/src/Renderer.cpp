@@ -86,7 +86,8 @@ namespace JR {
 		dst.y = rect.y;
 		dst.w = rect.width;
 		dst.h = rect.height;
-		// based on the current camera position changes were the sprite is on the screen (could also be off screen)
+		// based on the current camera position changes 
+		//were the sprite is on the screen
 		if (ActiveCamera) {
 			SDL_FPoint camPos = ActiveCamera->GetPosition();
 			dst.x -= std::round(camPos.x);

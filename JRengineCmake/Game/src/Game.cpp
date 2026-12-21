@@ -67,24 +67,29 @@ namespace JRgame {
             playerMovement->Update(&audio, &camera, *resources, player);
             if (saved == false) {
                 auto collisions = player->GetComponent<JR::CollisonComp>();
-                for (auto objects : collisions->m_entities_touching_this_frame) {
+                for (auto objects : collisions->objects_collidingwith) {
                     if (objects.second == JR::EntType::Checkpoint) {
                         SceneSerializer::Save(_Scene, "Resources/Scenes/CheckpointSave.json", camera);
                         saved = true;
                         std::cout << "Checkpoint Pressed";
                         break;
                     }
-                    else if (objects.second == JR::EntType::ENDGOAL) {
-                        
-                        finished = true;
-                        ReloadScene();
-                        break;
-                    }
+                 
 
                 }
             }
+            auto collisions = player->GetComponent<JR::CollisonComp>();
+            for (auto objects : collisions->objects_collidingwith) {
+            
 
 
+                if (objects.second == JR::EntType::ENDGOAL) {
+
+                    finished = true;
+                    ReloadScene();
+                    break;
+                }
+            }
 
             keyboard.Update();
             physics.Update(worldid, seconds);
@@ -94,6 +99,7 @@ namespace JRgame {
             }
         }
         _Scene.FixedUpdate(engine, seconds);
+
         previousTime_ = currentTime_;
         currentTime_ += seconds;
 
@@ -138,14 +144,15 @@ namespace JRgame {
         worldid = b2CreateWorld(&worldDef);
 
         std::string scenePath = "Resources/Scenes/Example.json";
-        if (saved == true) {
-            scenePath = "Resources/Scenes/CheckpointSave.json";
-            saved = false;
-        }
-        else if(finished == true) {
+        if (finished == true) {
             scenePath = "Resources/Scenes/EndingScreen.json";
             finished = false;
         }
+        else if (saved == true) {
+            scenePath = "Resources/Scenes/CheckpointSave.json";
+            saved = false;
+        }
+      
 
         _Scene = SceneSerializer::FromJson(scenePath, physics, worldid, audio, camera, *resources);
 

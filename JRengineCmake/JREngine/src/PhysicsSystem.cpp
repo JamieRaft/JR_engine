@@ -61,8 +61,8 @@ namespace JR {
 					auto* collision2 = ent2->GetComponent<JR::CollisonComp>();
 				
 				
-					collision1->m_entities_touching_this_frame.insert(std::make_pair(ent2, collision2->m_myType));
-					collision2->m_entities_touching_this_frame.insert(std::make_pair(ent1, collision1->m_myType));
+					collision1->objects_collidingwith.insert(std::make_pair(ent2, collision2->m_myType));
+					collision2->objects_collidingwith.insert(std::make_pair(ent1, collision1->m_myType));
 				}
 
 
@@ -84,8 +84,8 @@ namespace JR {
 				auto* collison1 = ent1->GetComponent<JR::CollisonComp>();
 				auto* collison2 = ent2->GetComponent<JR::CollisonComp>();
 
-				collison1->m_entities_touching_this_frame.insert(std::make_pair(ent2, collison2->m_myType));
-				collison2->m_entities_touching_this_frame.insert(std::make_pair(ent1, collison1->m_myType));
+				collison1->objects_collidingwith.insert(std::make_pair(ent2, collison2->m_myType));
+				collison2->objects_collidingwith.insert(std::make_pair(ent1, collison1->m_myType));
 			}
 			  
 
@@ -111,9 +111,9 @@ namespace JR {
 				auto* collision1 = ent1->GetComponent<JR::CollisonComp>();
 				auto* collision2 = ent2->GetComponent<JR::CollisonComp>();
 
-				collision1->m_entities_touching_this_frame.erase(ent2);
+				collision1->objects_collidingwith.erase(ent2);
 
-				collision2->m_entities_touching_this_frame.erase(ent1);
+				collision2->objects_collidingwith.erase(ent1);
 
 
 			}
@@ -140,9 +140,9 @@ namespace JR {
 				auto* collision1 = ent1->GetComponent<JR::CollisonComp>();
 				auto* collision2 = ent2->GetComponent<JR::CollisonComp>();
 
-				collision1->m_entities_touching_this_frame.erase(ent2);
+				collision1->objects_collidingwith.erase(ent2);
 
-				collision2->m_entities_touching_this_frame.erase(ent1);
+				collision2->objects_collidingwith.erase(ent1);
 
 
 			}

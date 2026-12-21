@@ -20,7 +20,7 @@ void PlayerMovementSystem::Update(JR::AudioSystem* audio,JR::CameraSystem* camer
     if (keyboard_->checkAction("JUMP", JR::Press)) {
         // only jump if the player is colliding with any piece of the floor
         auto collisions = gameobject->GetComponent<JR::CollisonComp>();
-        for (auto objects : collisions->m_entities_touching_this_frame) {
+        for (auto objects : collisions->objects_collidingwith) {
             if (objects.second == JR::EntType::Floor) {
                 grounded = true;
                 break;

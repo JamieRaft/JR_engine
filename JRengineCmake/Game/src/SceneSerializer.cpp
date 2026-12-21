@@ -136,6 +136,10 @@ namespace JRgame {
                         else  if (coltype == "CheckPoint") {
                             collision->m_myType = JR::EntType::Checkpoint;
                         }
+                        else  if (coltype == "ENDGOAL") {
+                            collision->m_myType = JR::EntType::ENDGOAL;
+
+                        }
 
                         
                     }
@@ -239,7 +243,7 @@ namespace JRgame {
                         {"x", transform->x},
                         {"y", transform->y},
                         { "width", transform->scaleX },
-                         { "height", transform->scaleX },
+                         { "height", transform->scaleY },
                         });
                 }
                 if (const auto* texture = object->GetComponent<JR::TextureComp>()) {
@@ -253,7 +257,7 @@ namespace JRgame {
                     if (collision->m_myType == JR::EntType::Player) colType = "Player";
                     else if (collision->m_myType == JR::EntType::Floor) colType = "Floor";
                     else if (collision->m_myType == JR::EntType::Checkpoint) colType = "CheckPoint";
-
+                    else if (collision->m_myType == JR::EntType::ENDGOAL) colType = "ENDGOAL";
                     item["components"].push_back({
                         {"type", "Collision"},
                         {"CollisionType", colType}
